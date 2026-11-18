@@ -61,23 +61,6 @@ const filterCategories = [
 const HomePage: React.FC = () => {
   const whatsappUrl = "https://api.whatsapp.com/send?phone=918698814865&text=Hi!%20We%27d%20like%20you%20to%20suggest%20some%20furniture.";
 
-  const inspirationSlides = [
-    { id: 'wood-grain', src: '/images/home/inspiration/3.webp', alt: 'The Raw Project Inspiration - Wood Grain' },
-    { id: 'cut-timber', src: '/images/home/inspiration/6.webp', alt: 'The Raw Project Inspiration - Cut Timber Logs' },
-    { id: 'monstera-leaf', src: '/images/home/inspiration/7.webp', alt: 'The Raw Project Inspiration - Leaf Patterns' },
-    { id: 'bedside-coffee', src: '/images/home/inspiration/4.webp', alt: 'The Raw Project Inspiration - Handcrafted Bedside Table' },
-    { id: 'striped-leaf', src: '/images/home/inspiration/5.webp', alt: 'The Raw Project Inspiration - Botanical Textures' },
-  ];
-
-  const [inspirationIndex, setInspirationIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setInspirationIndex((prev) => (prev + 1) % inspirationSlides.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [inspirationSlides.length]);
-
   // Load 18 real products dynamically from products.json across varied niches (Beds, Tables, Sofas, Swings, Lounge Chairs, Storage)
   const featuredProducts = productsData
     .filter(p => p.images && p.images.length > 0 && p.images[0].src)
@@ -867,28 +850,20 @@ const HomePage: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Column: Inspiration photo slideshow */}
+          {/* Right Column: Founder Portrait */}
           <div className="lg:col-span-6 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-[500px] aspect-[4/5] overflow-hidden bg-[#e0ded8] shadow-lg shadow-[#d2cdbf]">
-              {inspirationSlides.map((slide, idx) => (
-                <div
-                  key={slide.id}
-                  className="absolute inset-0 w-full h-full transition-all duration-[1200ms] ease-in-out"
-                  style={{
-                    opacity: inspirationIndex === idx ? 1 : 0,
-                    transform: `scale(${inspirationIndex === idx ? 1 : 1.05})`,
-                    zIndex: inspirationIndex === idx ? 2 : 1,
-                  }}
-                >
-                  <img
-                    src={slide.src}
-                    alt={slide.alt}
-                    className="w-full h-full object-cover object-center"
-                    loading={idx === 0 ? 'eager' : 'lazy'}
-                    decoding="async"
-                  />
-                </div>
-              ))}
+            <div className="relative w-full max-w-[500px] aspect-[3/4] overflow-hidden bg-[#e0ded8] shadow-lg shadow-[#d2cdbf]">
+              <img
+                src="/images/home/inspiration/amruta-founder.webp"
+                srcSet="/images/home/inspiration/amruta-founder-mobile.webp 600w, /images/home/inspiration/amruta-founder.webp 937w"
+                sizes="(max-width: 1023px) 92vw, 500px"
+                width={937}
+                height={1250}
+                alt="Ar. Amruta Bade, Founder & Designer of The Raw Project, seated in a sculptural wooden lounge chair"
+                className="w-full h-full object-cover object-center"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
         </div>
