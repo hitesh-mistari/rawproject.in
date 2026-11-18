@@ -1,0 +1,20 @@
+# Dependencies
+/node_modules/
+
+# Build output
+/dist/
+/dist-ssr/
+
+# Local raw client photos & Python venv
+/images/
+/venv/
+
+# Environment & local tooling
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+**/.DS_Store
+.vscode/
+.idea/

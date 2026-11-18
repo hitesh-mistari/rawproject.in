@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.font-arial {
+  font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif !important;
+}
+
+.font-quicksand {
+  font-family: 'Quicksand', sans-serif !important;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-serif: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #1c1917;
+    background-color: #faf9f5;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    font-family: 'Quicksand', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    max-width: 100vw;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, span, a, button, input, select, textarea {
+    font-family: 'Quicksand', sans-serif !important;
+  }
+
+  img, video, iframe {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-10 sm:py-16 lg:py-20;
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #d4af37 0%, #aa7c11 100%);
+  }
+
+  .luxury-border {
+    border-color: rgba(197, 168, 128, 0.35);
+  }
+}
+
+/* Hide scrollbar for clean horizontal swipe containers */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Mobile slide-in for menu */
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+
+/* Natural Masonry Layout (Fluid Heights) */
+.gallery--masonry {
+  column-count: 3;
+  column-gap: 16px;
+  width: 100%;
+}
+@media (max-width: 1024px) {
+  .gallery--masonry { column-count: 2; }
+}
+@media (max-width: 640px) {
+  .gallery--masonry { column-count: 1; }
+}
