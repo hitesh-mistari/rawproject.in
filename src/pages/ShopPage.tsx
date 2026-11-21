@@ -6,11 +6,16 @@ import { api } from "../services/api";
 import ProductCard from "../components/common/ProductCard";
 
 const ShopPage: React.FC = () => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState("");
+  const urlSearch = searchParams.get("search") || "";
+  const [searchQuery, setSearchQuery] = useState(urlSearch);
+
+  useEffect(() => {
+    setSearchQuery(urlSearch);
+  }, [urlSearch]);
 
   const selectedCatSlug = searchParams.get("category") || "";
 
@@ -71,7 +76,19 @@ const ShopPage: React.FC = () => {
               className="w-full pl-10 pr-10 py-3 rounded-full bg-[#f5f5f5] border border-[#e8e8e8] text-[14px] text-[#1a1a1a] placeholder-[#bbb] focus:outline-none focus:border-[#8a6040] focus:bg-white transition-all"
             />
             {searchQuery && (
-              <button onClick={() => setSearchQuery("")} className="absolute right-4 top-1/2 -translate-y-1/2">
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  if (searchParams.has("search")) {
+                    const next = new URLSearchParams(searchParams);
+                    next.delete("search");
+                    setSearchParams(next, { replace: true });
+                  }
+                }}
+                aria-label="Clear search"
+                className="absolute right-4 top-1/2 -translate-y-1/2"
+              >
                 <X className="w-4 h-4 text-[#bbb] hover:text-[#555]" />
               </button>
             )}

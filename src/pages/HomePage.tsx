@@ -192,6 +192,83 @@ const HomePage: React.FC = () => {
       type: 'carousel' as const,
       url: 'https://www.instagram.com/p/DaR2EjKjMza/',
     },
+    {
+      id: 'ig-office-boucle',
+      image: '/instagram/image_18.webp',
+      alt: 'Olive green boucle sofa, sculptural stool, and fluted solid wood coffee table in custom lounge',
+      caption: 'Soft olive boucle paired with fluted timber and warm wood paneling—designed for quiet conversation and tactile comfort. #bytherawproject #customfurniture',
+      likes: 56,
+      comments: 2,
+      time: 'June 24, 2026',
+      type: 'image' as const,
+      url: 'https://www.instagram.com/therawproject.in/',
+    },
+    {
+      id: 'ig-veronica-bar',
+      image: '/instagram/image_27.webp',
+      alt: 'Veronica Bar Chair handcrafted in solid teak wood with cream boucle upholstery',
+      caption: 'Veronica Bar Chair — sculpted solid wood joinery paired with textured cream boucle seating for elevated dining and counter spaces.',
+      likes: 73,
+      comments: 4,
+      time: 'June 18, 2026',
+      type: 'carousel' as const,
+      url: 'https://www.instagram.com/therawproject.in/',
+    },
+    {
+      id: 'ig-bowtie-joinery',
+      image: '/instagram/image_10.webp',
+      alt: 'Wood and metal butterfly bowtie key joinery inset into a sculpted stone slab',
+      caption: 'Detail in process — hand-fitted timber and metal butterfly keys bridging a two-part monolithic conference slab. #craftsmanship #bytherawproject',
+      likes: 61,
+      comments: 3,
+      time: 'June 10, 2026',
+      type: 'image' as const,
+      url: 'https://www.instagram.com/therawproject.in/',
+    },
+    {
+      id: 'ig-conference-slab',
+      image: '/instagram/image_7.webp',
+      alt: 'Custom live-edge black stone conference table resting on tapered timber pedestals',
+      caption: 'Process photos that made it to the feed — installing a custom live-edge stone conference table anchored by sculpted timber pedestals.',
+      likes: 88,
+      comments: 5,
+      time: 'June 4, 2026',
+      type: 'reel' as const,
+      url: 'https://www.instagram.com/therawproject.in/',
+    },
+    {
+      id: 'ig-monolith-kasara',
+      image: '/instagram/image_23.webp',
+      alt: 'Monolith Kasara Collection hand-chiseled basalt stone pedestal side table with brushed brass tray top',
+      caption: 'Monolith • Kasara Collection — raw chiseled basalt balanced by a slender brass stem and spun brass tray top. #collectableart #bytherawproject',
+      likes: 94,
+      comments: 6,
+      time: 'May 27, 2026',
+      type: 'image' as const,
+      url: 'https://www.instagram.com/therawproject.in/',
+    },
+    {
+      id: 'ig-studio-drawings',
+      image: '/instagram/image_13.webp',
+      alt: 'Architectural conference table shop drawings alongside an ashwood veneer finish sample',
+      caption: 'From sectional shop drawings and veneer finish blocks on the studio table to full-scale fabrication in our workshop.',
+      likes: 39,
+      comments: 1,
+      time: 'May 19, 2026',
+      type: 'image' as const,
+      url: 'https://www.instagram.com/therawproject.in/',
+    },
+    {
+      id: 'ig-workshop-assembly',
+      image: '/instagram/image_14.webp',
+      alt: 'Artisans in The Raw Project workshop assembling custom tapered table base pedestals',
+      caption: 'Behind every finished surface is a workshop floor full of patience, alignment checks, and skilled hands. #humanmade #workshop',
+      likes: 67,
+      comments: 2,
+      time: 'May 11, 2026',
+      type: 'reel' as const,
+      url: 'https://www.instagram.com/therawproject.in/',
+    },
   ];
 
   const [featuredPost, setFeaturedPost] = useState(0);
@@ -380,7 +457,7 @@ const HomePage: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 pb-6 border-b border-[#ded7ca]">
             <div>
               <h2 className="text-3xl sm:text-4xl md:text-5xl font-['IBM_Plex_Sans',sans-serif] tracking-wider uppercase font-light text-[#1a1612] leading-tight">
-                OUR WORK
+                OUR PRODUCTS
               </h2>
             </div>
             <div className="mt-4 md:mt-0 max-w-md text-left md:text-right flex flex-col items-start md:items-end">
@@ -839,15 +916,6 @@ const HomePage: React.FC = () => {
                 intricacies and enduring charm.
               </p>
             </div>
-
-            <div className="pt-8 border-t border-[#d8d2c4] inline-block">
-              <span className="block text-[11px] uppercase tracking-widest font-bold text-[#1a1612]">
-                Founder & Designer
-              </span>
-              <span className="block text-xl font-serif font-normal text-[#8a7f72] mt-2">
-                Ar. Amruta Bade
-              </span>
-            </div>
           </div>
 
           {/* Right Column: Founder Portrait */}
@@ -1156,9 +1224,9 @@ const HomePage: React.FC = () => {
 
           <div className="flex flex-col lg:flex-row items-center lg:justify-center gap-8 lg:gap-12">
             
-            {/* Left: First 9 Instagram Posts Grid */}
-            <div className="w-full min-w-0 lg:flex-1 lg:max-w-[clamp(320px,53dvh,540px)] grid grid-cols-3 gap-2 sm:gap-2.5">
-              {instagramPosts.slice(0, 9).map((post, idx) => (
+            {/* Left: 4x4 Instagram Posts Grid */}
+            <div className="w-full min-w-0 lg:flex-1 lg:max-w-[clamp(360px,60dvh,640px)] grid grid-cols-4 gap-1.5 sm:gap-2.5">
+              {instagramPosts.slice(0, 16).map((post, idx) => (
                 <button
                   key={post.id}
                   type="button"

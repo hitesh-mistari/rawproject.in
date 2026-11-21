@@ -31,6 +31,7 @@ const HoverUnderlineLink = ({ to, children, className = '', isActive = false, on
   return (
     <Link 
       to={to} 
+      aria-current={isActive ? 'page' : undefined}
       className={`relative inline-block ${className}`}
       onMouseEnter={handleEnter}
       onMouseLeave={handleLeave}
@@ -124,22 +125,44 @@ const Header: React.FC = () => {
   const [isShopOpen, setIsShopOpen] = useState(false);
   const [hoveredCategory, setHoveredCategory] = useState<string>('bedroom');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
   const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(null);
 
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const megaMenuRef = useRef<HTMLDivElement>(null);
+  const mobileSearchInputRef = useRef<HTMLInputElement>(null);
+  const mobileSearchTriggerRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
 
-  // Force-close mega menu on every route change — prevents it from getting stuck
+  // Force-close mega menu and mobile overlays on every route or query change
   React.useEffect(() => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     setIsShopOpen(false);
     setIsMobileMenuOpen(false);
+    setIsMobileSearchOpen(false);
     if (megaMenuRef.current) {
       gsap.killTweensOf(megaMenuRef.current);
       gsap.set(megaMenuRef.current, { autoAlpha: 0, display: 'none', pointerEvents: 'none' });
     }
-  }, [location.pathname]);
+  }, [location.pathname, location.search]);
+
+  React.useEffect(() => {
+    if (isMobileSearchOpen) {
+      mobileSearchInputRef.current?.focus();
+    }
+  }, [isMobileSearchOpen]);
+
+  React.useEffect(() => {
+    if (!isMobileSearchOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMobileSearchOpen(false);
+        mobileSearchTriggerRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isMobileSearchOpen]);
 
   React.useEffect(() => {
     if (!megaMenuRef.current) return;
@@ -185,6 +208,7 @@ const Header: React.FC = () => {
     if (searchQuery.trim()) {
       navigate(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
       setIsMobileMenuOpen(false);
+      setIsMobileSearchOpen(false);
     }
   };
 
@@ -209,10 +233,43 @@ const Header: React.FC = () => {
   return (
     <>
       <header className="bg-white w-full relative z-50 shadow-[0_1px_0_0_rgba(0,0,0,0.06)]">
-        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12 py-4 sm:py-5 flex items-center justify-between">
+        <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-12 py-3.5 sm:py-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 lg:flex lg:items-center lg:justify-between">
           
-          {/* Left: Brand Logo */}
-          <div className="flex-shrink-0 mr-4 lg:mr-8">
+          {/* Mobile & Tablet Left: Search Bar (< 1024px) */}
+          <div className="lg:hidden justify-self-start flex items-center min-w-0">
+            <button
+              ref={mobileSearchTriggerRef}
+              type="button"
+              onClick={() => setIsMobileSearchOpen(true)}
+              aria-label="Search products"
+              aria-expanded={isMobileSearchOpen}
+              aria-controls="mobile-header-search"
+              className="sm:hidden inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full bg-[#faf9f5] border border-[#e3ddd2] text-[#4a4238] hover:border-[#1a1612] hover:text-[#1a1612] transition-colors cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
+            >
+              <Search className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <span className="text-[11px] font-medium tracking-wide max-[359px]:hidden">Search</span>
+            </button>
+
+            <form
+              onSubmit={handleSearch}
+              role="search"
+              aria-label="Search products"
+              className="hidden sm:flex items-center gap-2 w-40 md:w-52 px-3 py-1.5 rounded-full bg-[#faf9f5] border border-[#dfdbd2] focus-within:border-[#1a1612] transition-colors"
+            >
+              <Search className="w-3.5 h-3.5 text-[#6b6359] shrink-0" strokeWidth={2} aria-hidden="true" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search..."
+                aria-label="Search products"
+                className="min-w-0 flex-1 bg-transparent text-xs text-[#1a1612] placeholder-[#6b6359] focus:outline-none"
+              />
+            </form>
+          </div>
+
+          {/* Brand Logo: Centered on Mobile/Tablet (< 1024px), Left on Desktop (>= 1024px) */}
+          <div className="justify-self-center lg:justify-self-auto flex-shrink-0 lg:mr-8">
             <Link to="/" className="group inline-flex flex-col" onClick={closeMobileMenu}>
               <BrandLogo variant="header" />
             </Link>
@@ -320,7 +377,7 @@ const Header: React.FC = () => {
                         src={currentCategoryData?.featuredImage || '/images/home/featured_sahara_sofa.webp'} 
                         alt={currentCategoryData?.featuredTitle || 'Featured'} 
                         loading="lazy"
-                        fetchPriority="low"
+                        {...({ fetchpriority: 'low' } as React.ImgHTMLAttributes<HTMLImageElement>)}
                         decoding="async"
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 animate-[fadeIn_0.5s_ease-in-out]"
                       />
@@ -365,7 +422,7 @@ const Header: React.FC = () => {
           </div>
 
           {/* Tablet & Mobile Right Actions (< 1024px) */}
-          <div className="lg:hidden flex items-center gap-3 sm:gap-4">
+          <div className="lg:hidden justify-self-end flex items-center gap-2 sm:gap-4">
             <button 
               type="button"
               onClick={openCatalog}
@@ -376,14 +433,66 @@ const Header: React.FC = () => {
               <Download className="w-3 h-3" strokeWidth={2.5} />
             </button>
             <button
+              type="button"
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-1.5 text-[#1a1612] hover:text-black focus:outline-none cursor-pointer rounded-md hover:bg-black/5 transition-colors"
+              className="w-10 h-10 flex items-center justify-center text-[#1a1612] hover:text-black cursor-pointer rounded-full hover:bg-black/5 transition-colors touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
               aria-label="Toggle Menu"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
           </div>
         </div>
+
+        {/* Expanded Mobile Inline Search Bar (< 640px) */}
+        {isMobileSearchOpen && (
+          <div
+            id="mobile-header-search"
+            className="sm:hidden absolute inset-0 z-20 bg-white px-3 flex items-center"
+          >
+            <form
+              onSubmit={handleSearch}
+              role="search"
+              aria-label="Search products"
+              className="flex items-center gap-2 w-full h-10 px-3 rounded-full bg-[#faf9f5] border border-[#1a1612]"
+            >
+              <Search className="w-4 h-4 text-[#4a4238] shrink-0" strokeWidth={2} aria-hidden="true" />
+              <input
+                ref={mobileSearchInputRef}
+                type="search"
+                enterKeyHint="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search furniture, sofas, tables..."
+                aria-label="Search products"
+                className="min-w-0 flex-1 bg-transparent text-base text-[#1a1612] placeholder-[#6b6359] focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSearchQuery('');
+                    mobileSearchInputRef.current?.focus();
+                  }}
+                  aria-label="Clear search"
+                  className="p-1 text-[#6b6359] hover:text-[#1a1612] cursor-pointer"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  setIsMobileSearchOpen(false);
+                  mobileSearchTriggerRef.current?.focus();
+                }}
+                aria-label="Close search"
+                className="p-1.5 -mr-1 text-[#1a1612] hover:bg-black/5 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </form>
+          </div>
+        )}
       </header>
 
       {/* Mobile & Tablet Menu Overlay - Slide-in Drawer (< 1024px) */}
