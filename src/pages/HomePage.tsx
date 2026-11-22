@@ -1209,23 +1209,23 @@ const HomePage: React.FC = () => {
         </div>
       </section>
       {/* 4. FOLLOW OUR JOURNEY - ON INSTAGRAM */}
-      <section className="bg-[#f2efe9] py-14 sm:py-16 lg:py-[clamp(1.25rem,2.8dvh,2.25rem)] lg:min-h-[100dvh] lg:flex lg:flex-col lg:justify-center border-b border-[#ded7ca]">
-        <div className="w-full max-w-[1160px] mx-auto px-4 sm:px-6 lg:px-10">
+      <section className="bg-[#f2efe9] py-14 sm:py-16 lg:py-20 lg:min-h-[100dvh] lg:flex lg:flex-col lg:justify-center border-b border-[#ded7ca]">
+        <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
           
-          <div className="text-center mb-8 sm:mb-10 lg:mb-[clamp(0.85rem,2.2dvh,1.75rem)]">
+          <div className="text-center mb-8 sm:mb-10 lg:mb-12">
             <p className="text-[11px] tracking-[0.3em] uppercase text-[#8a7f72] font-bold mb-1.5 sm:mb-2">
               Social Journal
             </p>
-            <h2 className="text-3xl sm:text-4xl lg:text-[clamp(1.75rem,1rem+2.2dvh,2.75rem)] font-serif font-light text-[#1a1612] leading-tight text-balance">
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-[#1a1612] leading-tight text-balance">
               Follow Our Journey
             </h2>
-            <div className="w-px h-6 lg:h-4 bg-[#d8d2c4] mx-auto mt-3 lg:mt-2" />
+            <div className="w-px h-6 lg:h-5 bg-[#d8d2c4] mx-auto mt-3 lg:mt-3" />
           </div>
 
-          <div className="flex flex-col lg:flex-row items-center lg:justify-center gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.4fr)_minmax(360px,1fr)] items-center justify-items-center lg:justify-items-stretch gap-8 lg:gap-10 xl:gap-14">
             
             {/* Left: 4x4 Instagram Posts Grid */}
-            <div className="w-full min-w-0 lg:flex-1 lg:max-w-[clamp(360px,60dvh,640px)] grid grid-cols-4 gap-1.5 sm:gap-2.5">
+            <div className="w-full min-w-0 grid grid-cols-4 gap-1.5 sm:gap-2.5 lg:gap-3">
               {instagramPosts.slice(0, 16).map((post, idx) => (
                 <button
                   key={post.id}
@@ -1268,7 +1268,7 @@ const HomePage: React.FC = () => {
             </div>
 
             {/* Right: Authentic Instagram Embed Replica */}
-            <div className="w-full max-w-[420px] lg:w-[clamp(300px,40dvh,380px)] shrink-0 bg-white border border-[#dbdbdb] rounded-[3px] overflow-hidden shadow-sm font-[-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,Helvetica,Arial,sans-serif]">
+            <div className="w-full max-w-[420px] lg:max-w-none min-w-0 bg-white border border-[#dbdbdb] rounded-[3px] overflow-hidden shadow-sm font-[-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,Helvetica,Arial,sans-serif]">
               {/* Header */}
               <div className="px-3.5 py-2.5 lg:py-2.5 flex items-center justify-between border-b border-[#efefef]">
                 <div className="flex items-center gap-3">
@@ -1311,7 +1311,7 @@ const HomePage: React.FC = () => {
                 href={activeIgPost.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block relative aspect-[4/5] lg:aspect-auto lg:h-[clamp(230px,42dvh,420px)] overflow-hidden bg-[#1a1612] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
+                className="block relative aspect-[4/5] overflow-hidden bg-[#1a1612] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
               >
                 <img
                   key={activeIgPost.id}
