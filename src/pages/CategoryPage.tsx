@@ -108,7 +108,7 @@ const CategoryPage: React.FC = () => {
       case 'bedroom': return '/images/home/carousel/slide_3.webp';
       case 'storage': return '/images/home/carousel/slide_4.webp';
       case 'decor': return '/images/home/carousel/slide_2.webp';
-      case 'seating': return '/images/home/carousel/mainhero.webp';
+      case 'seating': return '/images/home/carousel/new-cane-daybed.webp';
       default: return '/images/home/hero/hero_slide1.webp';
     }
   };
