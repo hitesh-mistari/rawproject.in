@@ -286,7 +286,7 @@ const HomePage: React.FC = () => {
   }, []);
 
   return (
-    <div ref={sectionRef} className="bg-white text-[#111111] min-h-screen font-sans">
+    <div ref={sectionRef} className="bg-[#f7f5f2] text-[#111111] min-h-screen font-sans">
       
       <ScrubbedBentoGallery />
 
@@ -1192,7 +1192,7 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* 6. NEED DESIGN ADVICE ? */}
-      <section className="w-full py-24 sm:py-32 bg-white">
+      <section className="w-full py-24 sm:py-32 bg-[#f7f5f2]">
         <div className="flex flex-col items-center justify-center text-center px-4">
           <p className="text-[11px] tracking-[0.3em] uppercase text-[#a67c52] font-semibold mb-3">
             Bespoke Consultation

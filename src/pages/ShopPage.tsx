@@ -49,7 +49,7 @@ const ShopPage: React.FC = () => {
     <div className="bg-[#f7f5f2] min-h-screen">
 
       {/* ── Hero + Search + Tabs ── */}
-      <section className="bg-white border-b border-[#ebebeb] pt-20 pb-0">
+      <section className="bg-[#f7f5f2] border-b border-[#e5dfd5] pt-20 pb-0">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6 text-center pt-10 pb-6">
 
           {/* Heading */}
@@ -68,7 +68,7 @@ const ShopPage: React.FC = () => {
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search anything..."
-              className="w-full pl-10 pr-10 py-3 rounded-full bg-[#f5f5f5] border border-[#e8e8e8] text-[14px] text-[#1a1a1a] placeholder-[#bbb] focus:outline-none focus:border-[#8a6040] focus:bg-white transition-all"
+              className="w-full pl-10 pr-10 py-3 rounded-full bg-white/80 border border-[#e2ddd4] text-[14px] text-[#1a1a1a] placeholder-[#9a9287] focus:outline-none focus:border-[#8a6040] focus:bg-white transition-all"
             />
             {searchQuery && (
               <button onClick={() => setSearchQuery("")} className="absolute right-4 top-1/2 -translate-y-1/2">
@@ -80,7 +80,7 @@ const ShopPage: React.FC = () => {
 
         {/* ── Tab Navigation ── */}
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex items-end gap-0 overflow-x-auto scrollbar-none border-b border-[#ebebeb]">
+          <div className="flex items-end gap-0 overflow-x-auto scrollbar-none border-b border-[#e5dfd5]">
             {topTabs.map(tab => {
               const isActive = tab.slug === selectedCatSlug;
               return (

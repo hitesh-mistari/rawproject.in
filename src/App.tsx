@@ -75,10 +75,10 @@ const App: React.FC = () => {
           {showIntro && (
             <IntroLoader onComplete={handleIntroComplete} />
           )}
-          <div className="min-h-screen flex flex-col justify-between bg-[#eae5da] text-[#222222] selection:bg-[#c5a880] selection:text-stone-900">
+          <div className="min-h-screen flex flex-col justify-between bg-[#f7f5f2] text-[#222222] selection:bg-[#c5a880] selection:text-stone-900">
             <Header />
             <main className="flex-1">
-              <Suspense fallback={<div className="min-h-[50vh] bg-[#eae5da]" />}>
+              <Suspense fallback={<div className="min-h-[50vh] bg-[#f7f5f2]" />}>
                 <Routes>
                   {/* Home */}
                   <Route path="/" element={<HomePage />} />

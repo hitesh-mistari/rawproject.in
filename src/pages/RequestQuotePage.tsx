@@ -21,7 +21,7 @@ const RequestQuotePage: React.FC = () => {
   };
 
   return (
-    <div className="bg-sand-50/40 min-h-screen py-14">
+    <div className="bg-[#f7f5f2] min-h-screen py-14">
       <div className="container-custom max-w-3xl mx-auto">
         <div className="bg-white p-8 sm:p-12 border border-sand-200 shadow-sm">
           <div className="text-center mb-10 space-y-2">

@@ -10,7 +10,8 @@ const CartPage: React.FC = () => {
 
   if (items.length === 0) {
     return (
-      <div className="container-custom py-24 text-center min-h-[60vh] flex flex-col items-center justify-center">
+      <div className="bg-[#f7f5f2] min-h-[60vh]">
+        <div className="container-custom py-24 text-center flex flex-col items-center justify-center">
         <div className="w-20 h-20 rounded-full bg-sand-100 flex items-center justify-center text-stone-400 mb-6">
           <ShoppingBag className="w-10 h-10 stroke-[1.2]" />
         </div>
@@ -25,12 +26,13 @@ const CartPage: React.FC = () => {
           <span>Explore Furniture Catalog</span>
           <ArrowRight className="w-4 h-4" />
         </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-sand-50/40 min-h-screen py-12">
+    <div className="bg-[#f7f5f2] min-h-screen py-12">
       <div className="container-custom">
         <div className="border-b border-sand-300 pb-6 mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>

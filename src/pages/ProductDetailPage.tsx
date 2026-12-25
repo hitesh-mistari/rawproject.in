@@ -116,7 +116,7 @@ const ProductDetailPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="bg-white min-h-screen flex items-center justify-center">
+      <div className="bg-[#f7f5f2] min-h-screen flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-[#8a6040] border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -124,7 +124,7 @@ const ProductDetailPage: React.FC = () => {
 
   if (!product) {
     return (
-      <div className="bg-white min-h-screen py-24 text-center">
+      <div className="bg-[#f7f5f2] min-h-screen py-24 text-center">
         <h2 className="text-2xl font-serif text-black mb-4">Product Not Found</h2>
         <Link to="/shop" className="text-[#8a6040] underline">Return to Shop</Link>
       </div>
@@ -170,26 +170,26 @@ const ProductDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-white min-h-screen text-[#1a1a1a] pb-24 md:pb-16">
+    <div className="bg-[#f7f5f2] min-h-screen text-[#1a1a1a] pb-24 md:pb-16">
 
       {/* ── MOBILE-ONLY LAYOUT (< md) ── */}
       <div className="md:hidden">
         {/* Mobile Sticky Top Bar */}
-        <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#f0f0f0]">
+        <div className="sticky top-0 z-40 bg-[#f7f5f2]/95 backdrop-blur-sm border-b border-[#e6e0d6]">
           <div className="px-4 py-3 flex items-center justify-between">
             <button
               onClick={() => navigate(-1)}
-              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#f5f5f5] transition-colors"
+              className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#ebe6dd] transition-colors"
             >
               <ChevronLeft className="w-5 h-5 text-[#1a1a1a]" strokeWidth={2} />
             </button>
             <div className="flex items-center gap-2">
-              <button className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#f5f5f5] transition-colors">
+              <button className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#ebe6dd] transition-colors">
                 <Share2 className="w-4.5 h-4.5 text-[#1a1a1a]" strokeWidth={1.75} />
               </button>
               <button
                 onClick={() => setWished(w => !w)}
-                className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#f5f5f5] transition-colors"
+                className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-[#ebe6dd] transition-colors"
               >
                 <Heart className={`w-4.5 h-4.5 transition-colors ${wished ? 'fill-red-500 text-red-500' : 'text-[#1a1a1a]'}`} strokeWidth={1.75} />
               </button>
@@ -220,7 +220,7 @@ const ProductDetailPage: React.FC = () => {
                 className={`w-14 h-14 rounded-sm overflow-hidden border-2 transition-all duration-200 flex-shrink-0 ${
                   activeImageIndex === idx
                     ? 'border-[#8a6040]'
-                    : 'border-[#e5e5e5] hover:border-[#ccc]'
+                    : 'border-[#e0dad0] hover:border-[#b5ab9e]'
                 }`}
               >
                 <img 
@@ -228,7 +228,7 @@ const ProductDetailPage: React.FC = () => {
                   alt={`View ${idx + 1}`} 
                   loading="lazy"
                   decoding="async"
-                  className="w-full h-full object-cover bg-[#f5f3f0]" 
+                  className="w-full h-full object-cover bg-[#ebe6dc]" 
                 />
               </button>
             ))}
@@ -253,7 +253,7 @@ const ProductDetailPage: React.FC = () => {
         </div>
 
         {/* Info Rows (Reviews, Size, Attributes) */}
-        <div className="px-5 divide-y divide-[#f0f0f0]">
+        <div className="px-5 divide-y divide-[#e6e0d6]">
           <div className="flex items-center justify-between py-4">
             <span className="text-[14px] text-[#555] font-medium">Reviews</span>
             <div className="flex items-center gap-1.5">
@@ -321,7 +321,7 @@ const ProductDetailPage: React.FC = () => {
                       className={`px-3.5 py-1.5 rounded-full text-[12px] border transition-all font-medium ${
                         isSelected
                           ? 'bg-[#1a1a1a] text-white border-[#1a1a1a]'
-                          : 'bg-white text-[#555] border-[#e0e0e0] hover:border-[#1a1a1a]'
+                          : 'bg-[#faf9f6] text-[#555] border-[#ddd7cd] hover:border-[#1a1a1a]'
                       }`}
                     >
                       {term.name}
@@ -334,7 +334,7 @@ const ProductDetailPage: React.FC = () => {
         </div>
 
         {/* Accordion Details */}
-        <div className="px-5 mt-2 divide-y divide-[#f0f0f0] border-t border-[#f0f0f0]">
+        <div className="px-5 mt-2 divide-y divide-[#e6e0d6] border-t border-[#e6e0d6]">
           {[
             { key: 'country', label: 'Country of Origin', content: 'Handcrafted in India by master artisans. Note: Variations in the natural product color are possible due to photographic lighting sources.' },
             { key: 'returns', label: 'Returns & Cancellation', content: 'Cancellations accepted within 24 hrs. Returns accepted for transit damage or manufacturing defects within 7 days of delivery.' },
@@ -370,7 +370,7 @@ const ProductDetailPage: React.FC = () => {
             <div className="grid grid-cols-2 gap-3">
               {relatedItems.map(item => (
                 <Link key={item.id} to={`/product/${item.slug}`} className="group flex flex-col">
-                  <div className="aspect-square bg-[#f5f3f0] overflow-hidden rounded-sm mb-2 relative">
+                  <div className="aspect-square bg-[#ebe6dc] overflow-hidden rounded-sm mb-2 relative">
                     <img
                       src={item.image}
                       alt={item.name}
@@ -386,7 +386,7 @@ const ProductDetailPage: React.FC = () => {
                     {item.name}
                   </span>
 
-                  <div className="mt-2 py-1.5 text-center text-[11px] font-medium border border-[#e0e0e0] rounded-full hover:bg-[#8a6040] hover:text-white hover:border-[#8a6040] transition-all">
+                  <div className="mt-2 py-1.5 text-center text-[11px] font-medium border border-[#dcd5c9] rounded-full hover:bg-[#8a6040] hover:text-white hover:border-[#8a6040] transition-all">
                     View details
                   </div>
                 </Link>
@@ -397,9 +397,9 @@ const ProductDetailPage: React.FC = () => {
 
         {/* Mobile Fixed Bottom Floating Action Bar */}
         <div className="fixed bottom-4 left-4 right-4 z-50 pointer-events-none">
-          <div className="bg-white/95 backdrop-blur-md border border-[#e0e0e0] rounded-[30px] p-2 shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex items-center gap-2 pointer-events-auto">
+          <div className="bg-[#faf9f6]/95 backdrop-blur-md border border-[#ded7ca] rounded-[30px] p-2 shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex items-center gap-2 pointer-events-auto">
             {/* Quantity Selector */}
-            <div className="flex items-center justify-between bg-[#f5f3f0] rounded-full px-4 h-[44px] w-[100px] shrink-0">
+            <div className="flex items-center justify-between bg-[#ebe6dc] rounded-full px-4 h-[44px] w-[100px] shrink-0">
               <button 
                 onClick={() => setQuantity(Math.max(1, quantity - 1))}
                 className="text-[#1a1612] text-[18px] p-1 active:scale-95 leading-none mb-0.5"
@@ -472,7 +472,7 @@ const ProductDetailPage: React.FC = () => {
                       key={idx}
                       onClick={() => setActiveImageIndex(idx)}
                       className={`w-20 h-20 rounded-sm overflow-hidden border-2 transition-all duration-200 flex-shrink-0 ${
-                        activeImageIndex === idx ? 'border-[#8a6040] shadow-sm' : 'border-[#e5e5e5] hover:border-[#ccc]'
+                        activeImageIndex === idx ? 'border-[#8a6040] shadow-sm' : 'border-[#e0dad0] hover:border-[#b5ab9e]'
                       }`}
                     >
                       <img 
@@ -480,7 +480,7 @@ const ProductDetailPage: React.FC = () => {
                         alt={`View ${idx + 1}`} 
                         loading="lazy"
                         decoding="async"
-                        className="w-full h-full object-cover bg-[#f5f3f0]" 
+                        className="w-full h-full object-cover bg-[#ebe6dc]" 
                       />
                     </button>
                   ))}
@@ -515,13 +515,13 @@ const ProductDetailPage: React.FC = () => {
 
               {desc && (
                 <div 
-                  className="text-[14px] text-[#666] leading-[1.7] border-t border-[#f0eeeb] pt-4 whitespace-pre-wrap [&_strong]:text-[#1a1a1a] [&_strong]:font-semibold"
+                  className="text-[14px] text-[#666] leading-[1.7] border-t border-[#e6e0d6] pt-4 whitespace-pre-wrap [&_strong]:text-[#1a1a1a] [&_strong]:font-semibold"
                   dangerouslySetInnerHTML={{ __html: desc }}
                 />
               )}
 
               {/* Attributes (Wood Finish / Seats / etc) */}
-              <div className="space-y-4 border-t border-[#f0eeeb] pt-4">
+              <div className="space-y-4 border-t border-[#e6e0d6] pt-4">
                 {textureAttr && textureAttr.terms.length > 0 && (
                   <div>
                     <div className="flex items-center justify-between mb-2">
@@ -567,7 +567,7 @@ const ProductDetailPage: React.FC = () => {
                             className={`px-5 py-2 rounded-full text-[13px] border transition-all font-medium ${
                               isSelected
                                 ? 'bg-[#1a1a1a] text-white border-[#1a1a1a]'
-                                : 'bg-white text-[#555] border-[#e0e0e0] hover:border-[#1a1a1a] hover:text-[#1a1a1a]'
+                                : 'bg-[#faf9f6] text-[#555] border-[#ddd7cd] hover:border-[#1a1a1a] hover:text-[#1a1a1a]'
                             }`}
                           >
                             {term.name}
@@ -582,7 +582,7 @@ const ProductDetailPage: React.FC = () => {
               {/* Desktop Quantity & WhatsApp Enquiry Button */}
               <div className="flex items-center gap-4 pt-2">
                 {/* Quantity Selector */}
-                <div className="flex items-center justify-between bg-[#f5f3f0] rounded-full px-4 h-[48px] w-[120px] shrink-0 border border-[#e0e0e0]">
+                <div className="flex items-center justify-between bg-[#ebe6dc] rounded-full px-4 h-[48px] w-[120px] shrink-0 border border-[#ddd7cd]">
                   <button 
                     onClick={() => setQuantity(Math.max(1, quantity - 1))}
                     className="text-[#1a1612] text-[20px] p-1 hover:scale-110 active:scale-95 leading-none mb-0.5 transition-transform"
@@ -604,7 +604,7 @@ const ProductDetailPage: React.FC = () => {
               </div>
 
               {/* Desktop Accordions */}
-              <div className="border-t border-[#f0eeeb] pt-2 divide-y divide-[#f0eeeb]">
+              <div className="border-t border-[#e6e0d6] pt-2 divide-y divide-[#e6e0d6]">
                 {[
                   { key: 'country', label: 'Country of Origin', content: 'Handcrafted in India by master artisans with decades of traditional craft experience. Note: Variations in the natural product color are possible due to photographic lighting sources.' },
                   { key: 'returns', label: 'Returns & Cancellation', content: 'Each piece is made-to-order. Cancellations accepted within 24 hrs. Returns accepted for transit damage or manufacturing defects within 7 days of delivery.' },
@@ -630,7 +630,7 @@ const ProductDetailPage: React.FC = () => {
 
           {/* Desktop Related Products */}
           {relatedItems.length > 0 && (
-            <div className="mt-20 pt-12 border-t border-[#f0eeeb]">
+            <div className="mt-20 pt-12 border-t border-[#e6e0d6]">
               <div className="flex items-end justify-between mb-8">
                 <h2 className="text-[26px] font-normal text-[#1a1a1a]">
                   You may also <em className="font-serif italic text-[#8a6040]">like</em>
@@ -641,7 +641,7 @@ const ProductDetailPage: React.FC = () => {
               <div className="grid grid-cols-4 gap-6">
                 {relatedItems.map(item => (
                   <Link key={item.id} to={`/product/${item.slug}`} className="group flex flex-col">
-                    <div className="aspect-[4/5] bg-[#f5f3f0] overflow-hidden rounded-sm mb-3 relative">
+                    <div className="aspect-[4/5] bg-[#ebe6dc] overflow-hidden rounded-sm mb-3 relative">
                       <img 
                         src={item.image} 
                         alt={item.name} 
@@ -650,13 +650,13 @@ const ProductDetailPage: React.FC = () => {
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" 
                       />
                       <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors duration-300 flex items-end justify-center pb-4 opacity-0 group-hover:opacity-100">
-                        <span className="bg-white text-[#1a1a1a] text-[11px] font-semibold uppercase tracking-wider px-5 py-2 rounded-full shadow-sm">View Details</span>
+                        <span className="bg-[#faf9f6] text-[#1a1a1a] text-[11px] font-semibold uppercase tracking-wider px-5 py-2 rounded-full shadow-sm">View Details</span>
                       </div>
                     </div>
                     <span className="text-[11px] text-[#999] uppercase tracking-wider mb-1">{item.category}</span>
                     <span className="text-[15px] font-normal text-[#1a1a1a] mb-1 group-hover:text-[#8a6040] transition-colors leading-tight line-clamp-2">{item.name}</span>
 
-                    <div className="mt-3 w-full text-center py-2 border border-[#e5e5e5] hover:border-[#8a6040] hover:bg-[#8a6040] hover:text-white text-[#1a1a1a] text-[12px] font-medium rounded-full transition-all duration-200">
+                    <div className="mt-3 w-full text-center py-2 border border-[#dcd5c9] hover:border-[#8a6040] hover:bg-[#8a6040] hover:text-white text-[#1a1a1a] text-[12px] font-medium rounded-full transition-all duration-200">
                       View details
                     </div>
                   </Link>

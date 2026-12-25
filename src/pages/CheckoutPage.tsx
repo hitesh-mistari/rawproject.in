@@ -68,17 +68,19 @@ const CheckoutPage: React.FC = () => {
 
   if (items.length === 0) {
     return (
-      <div className="container-custom py-24 text-center">
-        <h2 className="font-serif text-2xl text-stone-900">Your bag is empty</h2>
-        <Link to="/shop" className="inline-block mt-4 text-xs uppercase tracking-wider text-gold-700 underline">
-          Explore Catalog
-        </Link>
+      <div className="bg-[#f7f5f2] min-h-[60vh]">
+        <div className="container-custom py-24 text-center">
+          <h2 className="font-serif text-2xl text-stone-900">Your bag is empty</h2>
+          <Link to="/shop" className="inline-block mt-4 text-xs uppercase tracking-wider text-gold-700 underline">
+            Explore Catalog
+          </Link>
+        </div>
       </div>
     );
   }
 
   return (
-    <div className="bg-sand-50/40 min-h-screen py-12">
+    <div className="bg-[#f7f5f2] min-h-screen py-12">
       <div className="container-custom">
         <div className="border-b border-sand-300 pb-6 mb-10 flex items-center justify-between">
           <div>

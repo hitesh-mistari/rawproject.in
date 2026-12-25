@@ -112,7 +112,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       {/* Section 2: Meet Our Team */}
-      <section className="bg-white py-14 sm:py-20 border-t border-[#e2dcd2]">
+      <section className="bg-[#f7f5f2] py-14 sm:py-20 border-t border-[#e2dcd2]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
           <h2 className="text-[26px] sm:text-[34px] md:text-[40px] font-medium text-black text-center mb-10 sm:mb-14 tracking-tight">
             Meet Our Team
