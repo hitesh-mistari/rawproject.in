@@ -11,11 +11,11 @@ const CartPage: React.FC = () => {
   if (items.length === 0) {
     return (
       <div className="container-custom py-24 text-center min-h-[60vh] flex flex-col items-center justify-center">
-        <div className="w-20 h-20 rounded-full bg-sand-100 flex items-center justify-center text-stone-400 mb-6">
+        <div className="w-20 h-20 rounded-full bg-sand-100 flex items-center justify-center text-stone-600 mb-6">
           <ShoppingBag className="w-10 h-10 stroke-[1.2]" />
         </div>
         <h2 className="font-serif text-3xl text-stone-900 font-medium">Your Shopping Bag is Empty</h2>
-        <p className="text-stone-500 text-sm mt-2 max-w-sm">
+        <p className="text-stone-600 text-sm mt-2 max-w-sm">
           You haven't added any bespoke furniture pieces yet. Browse our curated atelier collections to get started.
         </p>
         <Link
@@ -43,7 +43,7 @@ const CartPage: React.FC = () => {
           </div>
           <button
             onClick={clearCart}
-            className="text-xs uppercase tracking-wider text-stone-400 hover:text-rose-600 transition-colors self-start sm:self-auto"
+            className="text-xs uppercase tracking-wider text-stone-600 hover:text-rose-600 transition-colors self-start sm:self-auto"
           >
             Clear Entire Bag
           </button>
@@ -77,7 +77,7 @@ const CartPage: React.FC = () => {
                         </h3>
                         <button
                           onClick={() => removeItem(item.key)}
-                          className="text-stone-400 hover:text-rose-600 p-1"
+                          className="text-stone-600 hover:text-rose-600 p-1"
                           aria-label="Remove item"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -156,7 +156,7 @@ const CartPage: React.FC = () => {
                 </div>
                 <div className="flex justify-between">
                   <span>Taxes (GST)</span>
-                  <span className="text-stone-500">Calculated in Invoice</span>
+                  <span className="text-stone-600">Calculated in Invoice</span>
                 </div>
               </div>
 
@@ -170,7 +170,7 @@ const CartPage: React.FC = () => {
                 <ArrowRight className="w-4 h-4" />
               </Link>
 
-              <div className="pt-2 text-[11px] text-stone-500 space-y-2 border-t border-sand-200">
+              <div className="pt-2 text-[11px] text-stone-600 space-y-2 border-t border-sand-200">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-gold-600 shrink-0" />
                   <span>10-Year Master Frame Warranty included on all structural hardwoods.</span>

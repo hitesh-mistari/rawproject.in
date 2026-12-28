@@ -25,7 +25,7 @@ const Footer: React.FC = () => {
                 <p className="text-[13px] text-[#9a9187] font-light leading-relaxed mb-4">
                   Handcrafted bespoke furniture and quiet luxury architectural interiors honoring natural timber and traditional joinery.
                 </p>
-                <div className="flex flex-col gap-1.5 text-[12px] text-[#827a71]">
+                <div className="flex flex-col gap-1.5 text-[12px] text-[#a09890]">
                   <a href="tel:+918698814865" className="hover:text-[#c5a880] transition-colors inline-flex items-center gap-2">
                     <Phone className="w-3.5 h-3.5 text-[#c5a880]" />
                     <span>+91 8698814865</span>
@@ -55,7 +55,7 @@ const Footer: React.FC = () => {
 
             {/* Middle: Collections */}
             <div>
-              <h4 className="text-[11px] uppercase tracking-[0.2em] text-[#736c64] font-semibold mb-4 sm:mb-5">
+              <h4 className="text-[11px] uppercase tracking-[0.2em] text-[#a09890] font-semibold mb-4 sm:mb-5">
                 Collections
               </h4>
               <ul className="space-y-3">
@@ -78,7 +78,7 @@ const Footer: React.FC = () => {
 
             {/* Right: Studio & Atelier */}
             <div>
-              <h4 className="text-[11px] uppercase tracking-[0.2em] text-[#736c64] font-semibold mb-4 sm:mb-5">
+              <h4 className="text-[11px] uppercase tracking-[0.2em] text-[#a09890] font-semibold mb-4 sm:mb-5">
                 Studio & Atelier
               </h4>
               <ul className="space-y-3">
@@ -105,7 +105,7 @@ const Footer: React.FC = () => {
             {/* Upper Action/Links Row */}
             <div className="flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6">
               {/* Policy Links with Bullet Separators */}
-              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 sm:gap-x-6 gap-y-2 text-[12px] text-[#7a746e]">
+              <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 sm:gap-x-6 gap-y-2 text-[12px] text-[#a09890]">
                 <Link to="/shipping-policy" className="whitespace-nowrap hover:text-[#e8e3da] transition-colors py-0.5">
                   Shipping Policy
                 </Link>
@@ -120,7 +120,7 @@ const Footer: React.FC = () => {
               </div>
 
               {/* Social and Back to Top Actions */}
-              <div className="flex items-center gap-5 sm:gap-6 text-[12px] text-[#7a746e]">
+              <div className="flex items-center gap-5 sm:gap-6 text-[12px] text-[#a09890]">
                 <a 
                   href="https://www.instagram.com/therawproject.in/" 
                   target="_blank" 
@@ -143,7 +143,7 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Lower Copyright Row */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#5c564f] text-center sm:text-left pt-2 border-t border-[#252320]">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#a09890] text-center sm:text-left pt-2 border-t border-[#252320]">
               <p>2026 © The Raw Project. All rights reserved.</p>
               <p className="tracking-wide">Handcrafted Luxury Furniture by Ar. Amruta Bade</p>
             </div>

@@ -12,13 +12,13 @@ const NewsPage: React.FC = () => {
     <div className="pt-24 pb-24 min-h-[60vh] bg-[#eae5da]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
         <div className="text-center mb-12 sm:mb-16">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-[#a67c52] font-bold mb-4">
+          <p className="text-[11px] tracking-[0.3em] uppercase text-[#75502f] font-bold mb-4">
             Socials
           </p>
           <h1 className="text-4xl md:text-5xl font-serif font-light text-[#1a1612] mb-4">
             Instagram Journal
           </h1>
-          <p className="text-[#8a7f72] text-[15px] font-light max-w-xl mx-auto">
+          <p className="text-[#5c564f] text-[15px] font-light max-w-xl mx-auto">
             Latest updates, behind the scenes, and daily inspiration from our handcrafted furniture atelier.
           </p>
         </div>

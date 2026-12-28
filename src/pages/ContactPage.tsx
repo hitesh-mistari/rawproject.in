@@ -38,16 +38,16 @@ const ContactPage: React.FC = () => {
             <div className="space-y-10 text-[15px] pt-4">
               {/* Phone Number */}
               <div className="flex items-start gap-4">
-                <div className="w-6 shrink-0 mt-0.5 text-[#8a7f72]">
+                <div className="w-6 shrink-0 mt-0.5 text-[#5c564f]">
                   <Phone className="w-5 h-5 fill-current stroke-none" />
                 </div>
                 <div>
-                  <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#8a7f72] leading-tight mb-2">
+                  <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#5c564f] leading-tight mb-2">
                     Phone Number
                   </h3>
                   <a
                     href="tel:+918698814865"
-                    className="text-[#1a1612] hover:text-[#8a6040] transition-colors block text-[16px] font-medium"
+                    className="text-[#1a1612] hover:text-[#75502f] transition-colors block text-[16px] font-medium"
                   >
                     +918698814865
                   </a>
@@ -56,16 +56,16 @@ const ContactPage: React.FC = () => {
 
               {/* Email */}
               <div className="flex items-start gap-4">
-                <div className="w-6 shrink-0 mt-0.5 text-[#8a7f72]">
+                <div className="w-6 shrink-0 mt-0.5 text-[#5c564f]">
                   <Mail className="w-5 h-5 fill-current stroke-none" />
                 </div>
                 <div>
-                  <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#8a7f72] leading-tight mb-2">
+                  <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#5c564f] leading-tight mb-2">
                     Email
                   </h3>
                   <a
                     href="mailto:therawprojectt@gmail.com"
-                    className="text-[#1a1612] hover:text-[#8a6040] transition-colors block text-[16px] font-medium"
+                    className="text-[#1a1612] hover:text-[#75502f] transition-colors block text-[16px] font-medium"
                   >
                     therawprojectt@gmail.com
                   </a>
@@ -74,11 +74,11 @@ const ContactPage: React.FC = () => {
 
               {/* Address */}
               <div className="flex items-start gap-4">
-                <div className="w-6 shrink-0 mt-0.5 text-[#8a7f72]">
+                <div className="w-6 shrink-0 mt-0.5 text-[#5c564f]">
                   <MapPin className="w-5 h-5 fill-current stroke-none" />
                 </div>
                 <div>
-                  <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#8a7f72] leading-tight mb-2">
+                  <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#5c564f] leading-tight mb-2">
                     Address
                   </h3>
                   <div className="text-[#1a1612] text-[15px] leading-relaxed space-y-0.5 font-medium">
@@ -91,17 +91,17 @@ const ContactPage: React.FC = () => {
 
               {/* Business Hours */}
               <div className="flex items-start gap-4">
-                <div className="w-6 shrink-0 mt-0.5 text-[#8a7f72]">
-                  <Clock className="w-5 h-5 stroke-[2] text-[#8a7f72]" />
+                <div className="w-6 shrink-0 mt-0.5 text-[#5c564f]">
+                  <Clock className="w-5 h-5 stroke-[2] text-[#5c564f]" />
                 </div>
                 <div>
-                  <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#8a7f72] leading-tight mb-2">
+                  <h3 className="text-[11px] font-bold tracking-[0.2em] uppercase text-[#5c564f] leading-tight mb-2">
                     Business Hours
                   </h3>
                   <div className="text-[#1a1612] text-[15px] leading-relaxed space-y-1 font-medium">
                     <p>Monday — Friday: 9am – 5pm</p>
                     <p>Saturday: 10am – 3pm</p>
-                    <p className="text-[#8a7f72]">Sunday: Closed</p>
+                    <p className="text-[#5c564f]">Sunday: Closed</p>
                   </div>
                 </div>
               </div>
@@ -147,7 +147,7 @@ const ContactPage: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     className="peer w-full bg-transparent border-b border-[#c2b9a7] px-0 py-2.5 text-[15px] text-[#1a1612] placeholder-transparent focus:outline-none focus:border-[#8a6040] transition-colors rounded-none"
                   />
-                  <label htmlFor="name" className="absolute left-0 top-1 text-[11px] uppercase tracking-widest text-[#8a7f72] font-semibold transition-all peer-placeholder-shown:text-[14px] peer-placeholder-shown:text-[#8a7f72] peer-placeholder-shown:top-6 peer-placeholder-shown:font-normal peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-[#8a6040] peer-focus:font-semibold peer-focus:tracking-widest cursor-text">
+                  <label htmlFor="name" className="absolute left-0 top-1 text-[11px] uppercase tracking-widest text-[#5c564f] font-semibold transition-all peer-placeholder-shown:text-[14px] peer-placeholder-shown:text-[#5c564f] peer-placeholder-shown:top-6 peer-placeholder-shown:font-normal peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-[#75502f] peer-focus:font-semibold peer-focus:tracking-widest cursor-text">
                     Name
                   </label>
                 </div>
@@ -162,7 +162,7 @@ const ContactPage: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="peer w-full bg-transparent border-b border-[#c2b9a7] px-0 py-2.5 text-[15px] text-[#1a1612] placeholder-transparent focus:outline-none focus:border-[#8a6040] transition-colors rounded-none"
                   />
-                  <label htmlFor="email" className="absolute left-0 top-1 text-[11px] uppercase tracking-widest text-[#8a7f72] font-semibold transition-all peer-placeholder-shown:text-[14px] peer-placeholder-shown:text-[#8a7f72] peer-placeholder-shown:top-6 peer-placeholder-shown:font-normal peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-[#8a6040] peer-focus:font-semibold peer-focus:tracking-widest cursor-text">
+                  <label htmlFor="email" className="absolute left-0 top-1 text-[11px] uppercase tracking-widest text-[#5c564f] font-semibold transition-all peer-placeholder-shown:text-[14px] peer-placeholder-shown:text-[#5c564f] peer-placeholder-shown:top-6 peer-placeholder-shown:font-normal peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-[#75502f] peer-focus:font-semibold peer-focus:tracking-widest cursor-text">
                     Email
                   </label>
                 </div>
@@ -177,7 +177,7 @@ const ContactPage: React.FC = () => {
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="peer w-full bg-transparent border-b border-[#c2b9a7] px-0 py-2.5 text-[15px] text-[#1a1612] placeholder-transparent focus:outline-none focus:border-[#8a6040] transition-colors rounded-none resize-none"
                   />
-                  <label htmlFor="message" className="absolute left-0 top-1 text-[11px] uppercase tracking-widest text-[#8a7f72] font-semibold transition-all peer-placeholder-shown:text-[14px] peer-placeholder-shown:text-[#8a7f72] peer-placeholder-shown:top-6 peer-placeholder-shown:font-normal peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-[#8a6040] peer-focus:font-semibold peer-focus:tracking-widest cursor-text">
+                  <label htmlFor="message" className="absolute left-0 top-1 text-[11px] uppercase tracking-widest text-[#5c564f] font-semibold transition-all peer-placeholder-shown:text-[14px] peer-placeholder-shown:text-[#5c564f] peer-placeholder-shown:top-6 peer-placeholder-shown:font-normal peer-focus:top-1 peer-focus:text-[11px] peer-focus:text-[#75502f] peer-focus:font-semibold peer-focus:tracking-widest cursor-text">
                     Message
                   </label>
                 </div>

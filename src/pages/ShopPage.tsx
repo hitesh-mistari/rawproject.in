@@ -51,10 +51,10 @@ const ShopPage: React.FC = () => {
   ];
 
   return (
-    <div className="bg-[#f7f5f2] min-h-screen">
+    <div className="bg-[#eae5da] min-h-screen">
 
       {/* ── Hero + Search + Tabs ── */}
-      <section className="bg-white border-b border-[#ebebeb] pt-20 pb-0">
+      <section className="bg-[#eae5da] border-b border-[#ebebeb] pt-20 pb-0">
         <div className="max-w-[900px] mx-auto px-4 sm:px-6 text-center pt-10 pb-6">
 
           {/* Heading */}
@@ -67,13 +67,13 @@ const ShopPage: React.FC = () => {
 
           {/* Search Bar */}
           <div className="relative max-w-[540px] mx-auto mb-8">
-            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#bbb]" strokeWidth={1.5} />
+            <Search className="w-4 h-4 absolute left-4 top-1/2 -translate-y-1/2 text-[#5c564f]" strokeWidth={1.5} />
             <input
               type="text"
               value={searchQuery}
               onChange={e => setSearchQuery(e.target.value)}
               placeholder="Search anything..."
-              className="w-full pl-10 pr-10 py-3 rounded-full bg-[#f5f5f5] border border-[#e8e8e8] text-[14px] text-[#1a1a1a] placeholder-[#bbb] focus:outline-none focus:border-[#8a6040] focus:bg-white transition-all"
+              className="w-full pl-10 pr-10 py-3 rounded-full bg-[#f5f5f5] border border-[#e8e8e8] text-[14px] text-[#1a1a1a] placeholder-[#5c564f] focus:outline-none focus:border-[#8a6040] focus:bg-white transition-all"
             />
             {searchQuery && (
               <button
@@ -89,7 +89,7 @@ const ShopPage: React.FC = () => {
                 aria-label="Clear search"
                 className="absolute right-4 top-1/2 -translate-y-1/2"
               >
-                <X className="w-4 h-4 text-[#bbb] hover:text-[#555]" />
+                <X className="w-4 h-4 text-[#5c564f] hover:text-[#555]" />
               </button>
             )}
           </div>
@@ -107,7 +107,7 @@ const ShopPage: React.FC = () => {
                   className={`relative shrink-0 px-5 py-3.5 text-[14px] font-medium whitespace-nowrap transition-all ${
                     isActive
                       ? "text-[#1a1a1a] after:absolute after:bottom-0 after:left-0 after:right-0 after:h-[2px] after:bg-[#1a1a1a] after:content-['']"
-                      : "text-[#999] hover:text-[#1a1a1a]"
+                      : "text-[#5c564f] hover:text-[#1a1a1a]"
                   }`}
                 >
                   {tab.name}
@@ -123,14 +123,14 @@ const ShopPage: React.FC = () => {
 
         {/* Count */}
         <div className="flex items-center justify-between mb-4">
-          <p className="text-[13px] text-[#999]">
+          <p className="text-[13px] text-[#5c564f]">
             {filteredProducts.length} {filteredProducts.length === 1 ? "item" : "items"}
           </p>
-          <span className="text-[12px] text-[#999]">Sort: Default</span>
+          <span className="text-[12px] text-[#5c564f]">Sort: Default</span>
         </div>
 
         {isLoading ? (
-          <div className="h-72 flex flex-col items-center justify-center gap-3 text-[#999]">
+          <div className="h-72 flex flex-col items-center justify-center gap-3 text-[#5c564f]">
             <div className="w-7 h-7 border-2 border-[#8a6040] border-t-transparent rounded-full animate-spin" />
             <span className="text-[13px]">Loading collection...</span>
           </div>
@@ -143,7 +143,7 @@ const ShopPage: React.FC = () => {
         ) : (
           <div className="py-24 text-center">
             <p className="text-xl text-[#1a1a1a] mb-4">No pieces found.</p>
-            <Link to="/shop" className="text-[13px] font-medium text-[#8a6040] hover:underline">
+            <Link to="/shop" className="text-[13px] font-medium text-[#75502f] hover:underline">
               View All Collections
             </Link>
           </div>

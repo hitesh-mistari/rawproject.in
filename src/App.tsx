@@ -39,7 +39,7 @@ function ScrollToTop() {
 function NotFoundPage() {
   return (
     <div className="bg-[#eae5da] py-28 text-center min-h-[60vh] flex flex-col items-center justify-center">
-      <span className="text-xs uppercase tracking-[0.3em] text-[#8C7A6B] font-semibold mb-2">
+      <span className="text-xs uppercase tracking-[0.3em] text-[#5c564f] font-semibold mb-2">
         Error 404
       </span>
       <h1 className="font-serif text-4xl text-stone-900 font-medium">Page Not Found</h1>

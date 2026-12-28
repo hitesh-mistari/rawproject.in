@@ -54,18 +54,18 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
           className="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-white flex items-center justify-center shadow-sm hover:scale-110 transition-transform"
           aria-label="Add to wishlist"
         >
-          <Heart className={`w-4 h-4 transition-colors ${wished ? 'fill-red-500 text-red-500' : 'text-[#999]'}`} strokeWidth={1.5} />
+          <Heart className={`w-4 h-4 transition-colors ${wished ? 'fill-red-500 text-red-500' : 'text-[#5c564f]'}`} strokeWidth={1.5} />
         </button>
       </Link>
 
       {/* Info */}
       <div className="px-3 pt-3 pb-4 flex flex-col gap-1">
         {categoryName && (
-          <span className="text-[10px] text-[#999] uppercase tracking-wider font-medium">{categoryName}</span>
+          <span className="text-[10px] text-[#5c564f] uppercase tracking-wider font-medium">{categoryName}</span>
         )}
         <Link
           to={`/product/${product.slug}`}
-          className="text-[14px] sm:text-[15px] font-normal text-[#1a1a1a] hover:text-[#8a6040] transition-colors leading-snug line-clamp-2"
+          className="text-[14px] sm:text-[15px] font-normal text-[#1a1a1a] hover:text-[#75502f] transition-colors leading-snug line-clamp-2"
         >
           {product.name}
         </Link>

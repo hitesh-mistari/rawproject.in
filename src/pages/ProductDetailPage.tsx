@@ -116,7 +116,7 @@ const ProductDetailPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="bg-white min-h-screen flex items-center justify-center">
+      <div className="bg-[#eae5da] min-h-screen flex items-center justify-center">
         <div className="w-8 h-8 border-2 border-[#8a6040] border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -124,9 +124,9 @@ const ProductDetailPage: React.FC = () => {
 
   if (!product) {
     return (
-      <div className="bg-white min-h-screen py-24 text-center">
+      <div className="bg-[#eae5da] min-h-screen py-24 text-center">
         <h2 className="text-2xl font-serif text-black mb-4">Product Not Found</h2>
-        <Link to="/shop" className="text-[#8a6040] underline">Return to Shop</Link>
+        <Link to="/shop" className="text-[#75502f] underline">Return to Shop</Link>
       </div>
     );
   }
@@ -170,12 +170,12 @@ const ProductDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-white min-h-screen text-[#1a1a1a] pb-24 md:pb-16">
+    <div className="bg-[#eae5da] min-h-screen text-[#1a1a1a] pb-24 md:pb-16">
 
       {/* ── MOBILE-ONLY LAYOUT (< md) ── */}
       <div className="md:hidden">
         {/* Mobile Sticky Top Bar */}
-        <div className="sticky top-0 z-40 bg-white/95 backdrop-blur-sm border-b border-[#f0f0f0]">
+        <div className="sticky top-0 z-40 bg-[#eae5da]/95 backdrop-blur-sm border-b border-[#f0f0f0]">
           <div className="px-4 py-3 flex items-center justify-between">
             <button
               onClick={() => navigate(-1)}
@@ -198,7 +198,7 @@ const ProductDetailPage: React.FC = () => {
         </div>
 
         {/* Hero Image */}
-        <div className="w-full bg-[#f7f5f2] aspect-[4/3] overflow-hidden">
+        <div className="w-full bg-[#eae5da] aspect-[4/3] overflow-hidden">
           <img
             src={getOptimizedImg(currentImage.src)}
             srcSet={`${getOptimizedImg(currentImage.src)} 640w, ${currentImage.src} 1200w`}
@@ -241,12 +241,12 @@ const ProductDetailPage: React.FC = () => {
             {product.name}
           </h1>
           {productCode && (
-            <p className="text-[11px] text-[#aaa] tracking-wider uppercase mb-2">{productCode}</p>
+            <p className="text-[11px] text-[#5c564f] tracking-wider uppercase mb-2">{productCode}</p>
           )}
 
           {desc && (
             <div 
-              className="text-[13px] text-[#777] leading-[1.7] text-left mt-4 whitespace-pre-wrap [&_strong]:text-[#1a1a1a] [&_strong]:font-semibold"
+              className="text-[13px] text-[#4a4238] leading-[1.7] text-left mt-4 whitespace-pre-wrap [&_strong]:text-[#1a1a1a] [&_strong]:font-semibold"
               dangerouslySetInnerHTML={{ __html: desc }}
             />
           )}
@@ -261,7 +261,7 @@ const ProductDetailPage: React.FC = () => {
                 {[1,2,3,4,5].map(i => (
                   <Star
                     key={i}
-                    className={`w-4 h-4 ${i <= Math.round(rating) ? 'fill-[#f59e0b] text-[#f59e0b]' : 'fill-[#e5e7eb] text-[#e5e7eb]'}`}
+                    className={`w-4 h-4 ${i <= Math.round(rating) ? 'fill-[#f59e0b] text-[#f59e0b]' : 'fill-[#e5e7eb] text-[#c9c0af]'}`}
                   />
                 ))}
               </div>
@@ -280,7 +280,7 @@ const ProductDetailPage: React.FC = () => {
             <div className="flex items-center justify-between py-4 gap-4">
               <div className="shrink-0">
                 <span className="text-[14px] text-[#555] font-medium">Wood Finish</span>
-                <p className="text-[12px] text-[#8a6040] mt-0.5">{selectedAttrs['Texture'] || textureAttr.terms[0].name}</p>
+                <p className="text-[12px] text-[#75502f] mt-0.5">{selectedAttrs['Texture'] || textureAttr.terms[0].name}</p>
               </div>
               <div className="flex items-center gap-2 flex-wrap justify-end">
                 {textureAttr.terms.map(term => {
@@ -309,7 +309,7 @@ const ProductDetailPage: React.FC = () => {
             <div key={attr.id} className="flex items-start justify-between py-4 gap-4">
               <div className="shrink-0">
                 <span className="text-[14px] text-[#555] font-medium">{attr.name}</span>
-                <p className="text-[12px] text-[#8a6040] mt-0.5">{selectedAttrs[attr.name] || attr.terms[0]?.name}</p>
+                <p className="text-[12px] text-[#75502f] mt-0.5">{selectedAttrs[attr.name] || attr.terms[0]?.name}</p>
               </div>
               <div className="flex items-center gap-2 flex-wrap justify-end">
                 {attr.terms.map(term => {
@@ -348,11 +348,11 @@ const ProductDetailPage: React.FC = () => {
               >
                 <span className="text-[14px] font-medium text-[#1a1a1a]">{label}</span>
                 {openAccordions[key]
-                  ? <ChevronUp className="w-4 h-4 text-[#bbb] shrink-0" />
-                  : <ChevronDown className="w-4 h-4 text-[#bbb] shrink-0" />}
+                  ? <ChevronUp className="w-4 h-4 text-[#5c564f] shrink-0" />
+                  : <ChevronDown className="w-4 h-4 text-[#5c564f] shrink-0" />}
               </button>
               {openAccordions[key] && (
-                <p className="text-[13px] text-[#666] leading-[1.7] pb-4">{content}</p>
+                <p className="text-[13px] text-[#4a4238] leading-[1.7] pb-4">{content}</p>
               )}
             </div>
           ))}
@@ -363,9 +363,9 @@ const ProductDetailPage: React.FC = () => {
           <div className="px-5 pt-10 pb-6">
             <div className="flex items-center justify-between mb-5">
               <h2 className="text-[18px] font-normal text-[#1a1a1a]">
-                You may also <em className="font-serif italic text-[#8a6040]">like</em>
+                You may also <em className="font-serif italic text-[#75502f]">like</em>
               </h2>
-              <Link to="/shop" className="text-[12px] text-[#8a6040] hover:underline uppercase tracking-wider font-medium">View All</Link>
+              <Link to="/shop" className="text-[12px] text-[#75502f] hover:underline uppercase tracking-wider font-medium">View All</Link>
             </div>
             <div className="grid grid-cols-2 gap-3">
               {relatedItems.map(item => (
@@ -380,9 +380,9 @@ const ProductDetailPage: React.FC = () => {
                     />
                   </div>
                   {item.category && (
-                    <span className="text-[10px] text-[#999] uppercase tracking-wider">{item.category}</span>
+                    <span className="text-[10px] text-[#5c564f] uppercase tracking-wider">{item.category}</span>
                   )}
-                  <span className="text-[13px] font-normal text-[#1a1a1a] mt-0.5 leading-snug line-clamp-2 group-hover:text-[#8a6040] transition-colors">
+                  <span className="text-[13px] font-normal text-[#1a1a1a] mt-0.5 leading-snug line-clamp-2 group-hover:text-[#75502f] transition-colors">
                     {item.name}
                   </span>
 
@@ -397,7 +397,7 @@ const ProductDetailPage: React.FC = () => {
 
         {/* Mobile Fixed Bottom Floating Action Bar */}
         <div className="fixed bottom-4 left-4 right-4 z-50 pointer-events-none">
-          <div className="bg-white/95 backdrop-blur-md border border-[#e0e0e0] rounded-[30px] p-2 shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex items-center gap-2 pointer-events-auto">
+          <div className="bg-[#eae5da]/95 backdrop-blur-md border border-[#e0e0e0] rounded-[30px] p-2 shadow-[0_8px_30px_rgb(0,0,0,0.12)] flex items-center gap-2 pointer-events-auto">
             {/* Quantity Selector */}
             <div className="flex items-center justify-between bg-[#f5f3f0] rounded-full px-4 h-[44px] w-[100px] shrink-0">
               <button 
@@ -428,7 +428,7 @@ const ProductDetailPage: React.FC = () => {
       <div className="hidden md:block">
         {/* Breadcrumb */}
         <div className="max-w-[1400px] mx-auto px-6 lg:px-12 pt-6">
-          <div className="text-[12px] text-[#999] flex items-center gap-2">
+          <div className="text-[12px] text-[#5c564f] flex items-center gap-2">
             <Link to="/" className="hover:text-[#1a1a1a] transition-colors">Home</Link>
             <span>/</span>
             <Link to="/shop" className="hover:text-[#1a1a1a] transition-colors">Shop</Link>
@@ -451,7 +451,7 @@ const ProductDetailPage: React.FC = () => {
 
             {/* Left: Gallery (7 Cols) */}
             <div className="col-span-7 flex flex-col gap-4">
-              <div className="relative aspect-[4/3] bg-[#f7f5f2] overflow-hidden rounded-sm group">
+              <div className="relative aspect-[4/3] bg-[#eae5da] overflow-hidden rounded-sm group">
                 <img
                   src={currentImage.src}
                   alt={currentImage.alt || product.name}
@@ -492,7 +492,7 @@ const ProductDetailPage: React.FC = () => {
             <div className="col-span-5 flex flex-col gap-6 sticky top-28 self-start">
               <div>
                 {product.categories?.[0] && (
-                  <span className="text-[11px] text-[#999] uppercase tracking-widest font-medium mb-1 block">
+                  <span className="text-[11px] text-[#5c564f] uppercase tracking-widest font-medium mb-1 block">
                     {product.categories[0].name}
                   </span>
                 )}
@@ -500,22 +500,22 @@ const ProductDetailPage: React.FC = () => {
                   {product.name}
                 </h1>
                 {productCode && (
-                  <p className="text-[12px] text-[#aaa] tracking-wider uppercase mb-3">{productCode}</p>
+                  <p className="text-[12px] text-[#5c564f] tracking-wider uppercase mb-3">{productCode}</p>
                 )}
 
                 <div className="flex items-center gap-2 mt-2">
                   <div className="flex items-center gap-0.5">
                     {[1,2,3,4,5].map(i => (
-                      <Star key={i} className={`w-4 h-4 ${i <= Math.round(rating) ? 'fill-[#f59e0b] text-[#f59e0b]' : 'fill-[#e5e7eb] text-[#e5e7eb]'}`} />
+                      <Star key={i} className={`w-4 h-4 ${i <= Math.round(rating) ? 'fill-[#f59e0b] text-[#f59e0b]' : 'fill-[#e5e7eb] text-[#c9c0af]'}`} />
                     ))}
                   </div>
-                  <span className="text-[13px] text-[#999]">({reviewCount} reviews)</span>
+                  <span className="text-[13px] text-[#5c564f]">({reviewCount} reviews)</span>
                 </div>
               </div>
 
               {desc && (
                 <div 
-                  className="text-[14px] text-[#666] leading-[1.7] border-t border-[#f0eeeb] pt-4 whitespace-pre-wrap [&_strong]:text-[#1a1a1a] [&_strong]:font-semibold"
+                  className="text-[14px] text-[#4a4238] leading-[1.7] border-t border-[#f0eeeb] pt-4 whitespace-pre-wrap [&_strong]:text-[#1a1a1a] [&_strong]:font-semibold"
                   dangerouslySetInnerHTML={{ __html: desc }}
                 />
               )}
@@ -526,7 +526,7 @@ const ProductDetailPage: React.FC = () => {
                   <div>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[13px] font-semibold text-[#1a1a1a]">Wood Finish</span>
-                      <span className="text-[12px] text-[#8a6040] font-medium">{selectedAttrs['Texture'] || textureAttr.terms[0].name}</span>
+                      <span className="text-[12px] text-[#75502f] font-medium">{selectedAttrs['Texture'] || textureAttr.terms[0].name}</span>
                     </div>
                     <div className="flex gap-2.5 flex-wrap">
                       {textureAttr.terms.map(term => {
@@ -555,7 +555,7 @@ const ProductDetailPage: React.FC = () => {
                   <div key={attr.id}>
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-[13px] font-semibold text-[#1a1a1a]">{attr.name}</span>
-                      <span className="text-[12px] text-[#8a6040] font-medium">{selectedAttrs[attr.name] || attr.terms[0]?.name}</span>
+                      <span className="text-[12px] text-[#75502f] font-medium">{selectedAttrs[attr.name] || attr.terms[0]?.name}</span>
                     </div>
                     <div className="flex gap-2.5 flex-wrap">
                       {attr.terms.map(term => {
@@ -614,13 +614,13 @@ const ProductDetailPage: React.FC = () => {
                   <div key={key} className="py-3.5">
                     <button
                       onClick={() => setOpenAccordions(p => ({ ...p, [key]: !p[key] }))}
-                      className="w-full flex items-center justify-between text-left text-[14px] font-medium text-[#1a1a1a] hover:text-[#8a6040] transition-colors"
+                      className="w-full flex items-center justify-between text-left text-[14px] font-medium text-[#1a1a1a] hover:text-[#75502f] transition-colors"
                     >
                       <span>{label}</span>
-                      {openAccordions[key] ? <ChevronUp className="w-4 h-4 text-[#bbb] shrink-0" /> : <ChevronDown className="w-4 h-4 text-[#bbb] shrink-0" />}
+                      {openAccordions[key] ? <ChevronUp className="w-4 h-4 text-[#5c564f] shrink-0" /> : <ChevronDown className="w-4 h-4 text-[#5c564f] shrink-0" />}
                     </button>
                     {openAccordions[key] && (
-                      <p className="mt-2 text-[13px] text-[#666] leading-[1.7]">{content}</p>
+                      <p className="mt-2 text-[13px] text-[#4a4238] leading-[1.7]">{content}</p>
                     )}
                   </div>
                 ))}
@@ -633,9 +633,9 @@ const ProductDetailPage: React.FC = () => {
             <div className="mt-20 pt-12 border-t border-[#f0eeeb]">
               <div className="flex items-end justify-between mb-8">
                 <h2 className="text-[26px] font-normal text-[#1a1a1a]">
-                  You may also <em className="font-serif italic text-[#8a6040]">like</em>
+                  You may also <em className="font-serif italic text-[#75502f]">like</em>
                 </h2>
-                <Link to="/shop" className="text-[12px] text-[#8a6040] font-medium hover:underline tracking-wider uppercase">View All</Link>
+                <Link to="/shop" className="text-[12px] text-[#75502f] font-medium hover:underline tracking-wider uppercase">View All</Link>
               </div>
 
               <div className="grid grid-cols-4 gap-6">
@@ -653,8 +653,8 @@ const ProductDetailPage: React.FC = () => {
                         <span className="bg-white text-[#1a1a1a] text-[11px] font-semibold uppercase tracking-wider px-5 py-2 rounded-full shadow-sm">View Details</span>
                       </div>
                     </div>
-                    <span className="text-[11px] text-[#999] uppercase tracking-wider mb-1">{item.category}</span>
-                    <span className="text-[15px] font-normal text-[#1a1a1a] mb-1 group-hover:text-[#8a6040] transition-colors leading-tight line-clamp-2">{item.name}</span>
+                    <span className="text-[11px] text-[#5c564f] uppercase tracking-wider mb-1">{item.category}</span>
+                    <span className="text-[15px] font-normal text-[#1a1a1a] mb-1 group-hover:text-[#75502f] transition-colors leading-tight line-clamp-2">{item.name}</span>
 
                     <div className="mt-3 w-full text-center py-2 border border-[#e5e5e5] hover:border-[#8a6040] hover:bg-[#8a6040] hover:text-white text-[#1a1a1a] text-[12px] font-medium rounded-full transition-all duration-200">
                       View details

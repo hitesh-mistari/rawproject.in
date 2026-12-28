@@ -359,9 +359,9 @@ const ScrubbedBentoGallery: React.FC = () => {
     if (!isAutoPlaying || isInteracting) return;
     const timer = window.setInterval(() => {
       stepSlide(1, false);
-    }, 4500);
+    }, 3000);
     return () => window.clearInterval(timer);
-  }, [isAutoPlaying, isInteracting, stepSlide]);
+  }, [isAutoPlaying, isInteracting, activeSlide, stepSlide]);
 
   return (
     <>
@@ -400,12 +400,13 @@ const ScrubbedBentoGallery: React.FC = () => {
       `}</style>
 
       <section
-        className="relative w-full h-[clamp(280px,48dvh,400px)] sm:h-[clamp(360px,56dvh,500px)] md:h-[clamp(420px,62dvh,640px)] lg:h-[calc(100dvh-82px)] lg:min-h-[500px] overflow-hidden bg-[#eae5da] group/carousel"
+        className="relative w-full h-[min(66.67vw,calc(100svh-68px))] sm:h-[min(66.67vw,calc(100svh-80px))] lg:h-[min(66.67vw,calc(100svh-84px))] overflow-hidden bg-[#eae5da] group/carousel"
         aria-roledescription="carousel"
         aria-label="Featured Atelier Showcase"
-        onMouseEnter={() => setIsInteracting(true)}
-        onMouseLeave={() => setIsInteracting(false)}
-        onFocus={() => setIsInteracting(true)}
+        onFocus={(e) => {
+          // Pause for keyboard users only; a mouse click must not stall autoplay
+          if (e.target.matches(':focus-visible')) setIsInteracting(true);
+        }}
         onBlur={(e) => {
           if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
             setIsInteracting(false);
@@ -476,7 +477,7 @@ const ScrubbedBentoGallery: React.FC = () => {
                 {...(idx === 0
                   ? ({ fetchpriority: 'high', loading: 'eager' } as React.ImgHTMLAttributes<HTMLImageElement>)
                   : ({ fetchpriority: 'low', loading: 'lazy' } as React.ImgHTMLAttributes<HTMLImageElement>))}
-                className={`w-full h-full object-cover ${slide.objectPositionClass ?? 'object-center'}`}
+                className={`w-full h-full object-contain ${slide.objectPositionClass ?? 'object-center'}`}
               />
             </div>
           ))}
@@ -490,7 +491,7 @@ const ScrubbedBentoGallery: React.FC = () => {
         {/* Slide Marker Indicators */}
         <nav
           aria-label="Choose a slide"
-          className="absolute bottom-4 sm:bottom-6 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1 bg-black/35 backdrop-blur-sm px-2.5 py-1 rounded-full"
+          className="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 z-30 flex items-center"
         >
           {HERO_SLIDES.map((slide, idx) => {
             const isActive = activeSlide === idx;
@@ -504,8 +505,8 @@ const ScrubbedBentoGallery: React.FC = () => {
                 className="min-w-[24px] min-h-[24px] flex items-center justify-center p-1 cursor-pointer touch-manipulation rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <span
-                  className={`block h-1.5 rounded-full transition-all duration-300 ${
-                    isActive ? 'w-7 bg-white ring-1 ring-black/25' : 'w-2 bg-white/55 hover:bg-white/85'
+                  className={`block h-1 rounded-full shadow-[0_0_3px_rgba(0,0,0,0.55)] transition-all duration-300 ${
+                    isActive ? 'w-4 bg-white' : 'w-1 bg-white/75 hover:bg-white'
                   }`}
                 />
               </button>

@@ -66,7 +66,7 @@ const AboutPage: React.FC = () => {
   }, []);
 
   return (
-    <div className="bg-[#EDE8DE] min-h-screen text-[#000000]">
+    <div className="bg-[#eae5da] min-h-screen text-[#000000]">
       <audio
         ref={audioRef}
         src="/videos/Meet-our-Artisans.mp4"
@@ -76,7 +76,7 @@ const AboutPage: React.FC = () => {
 
 
       {/* Section 1: About Us Narrative */}
-      <section className="bg-[#EDE8DE] pt-10 sm:pt-14 pb-14 sm:pb-20">
+      <section className="bg-[#eae5da] pt-10 sm:pt-14 pb-14 sm:pb-20">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
           <h1 className="text-[30px] sm:text-[38px] lg:text-[45px] font-medium text-black mb-6 sm:mb-8 tracking-normal">
             About Us
@@ -112,7 +112,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       {/* Section 2: Meet Our Team */}
-      <section className="bg-white py-14 sm:py-20 border-t border-[#e2dcd2]">
+      <section className="bg-[#eae5da] py-14 sm:py-20 border-t border-[#e2dcd2]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
           <h2 className="text-[26px] sm:text-[34px] md:text-[40px] font-medium text-black text-center mb-10 sm:mb-14 tracking-tight">
             Meet Our Team
@@ -122,7 +122,7 @@ const AboutPage: React.FC = () => {
             {teamMembers.map((member, idx) => (
               <div
                 key={idx}
-                className="bg-[#EDE8DE] overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg group"
+                className="bg-[#eae5da] overflow-hidden flex flex-col transition-all duration-300 hover:shadow-lg group"
               >
                 {/* Member Portrait */}
                 <div className="w-full aspect-[3/4] overflow-hidden bg-[#e0dad0]">
@@ -136,7 +136,7 @@ const AboutPage: React.FC = () => {
                 </div>
 
                 {/* Member Details */}
-                <div className="bg-[#EDE8DE] py-4 sm:py-7 px-2 sm:px-4 text-center flex flex-col justify-center items-center flex-grow">
+                <div className="bg-[#eae5da] py-4 sm:py-7 px-2 sm:px-4 text-center flex flex-col justify-center items-center flex-grow">
                   <h3 className="font-['IBM_Plex_Sans',sans-serif] text-[15px] sm:text-[20px] font-normal text-[#222222] mb-1 sm:mb-1.5 tracking-[0.2px]">
                     {member.name}
                   </h3>

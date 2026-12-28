@@ -445,12 +445,12 @@ const HomePage: React.FC = () => {
   }, []);
 
   return (
-    <div ref={sectionRef} className="bg-white text-[#111111] min-h-screen font-sans">
+    <div ref={sectionRef} className="bg-[#eae5da] text-[#111111] min-h-screen font-sans">
       
       <ScrubbedBentoGallery />
 
       {/* 1. HERO BANNER */}
-      <section ref={portfolioRef} id="portfolio-section" className="bg-[#faf9f6] min-h-screen flex flex-col justify-between py-12 sm:py-16 pb-24 sm:pb-24 lg:pb-16 border-b border-[#ded7ca]">
+      <section ref={portfolioRef} id="portfolio-section" className="bg-[#eae5da] min-h-screen flex flex-col justify-between py-12 sm:py-16 pb-24 sm:pb-24 lg:pb-16 border-b border-[#ded7ca]">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 w-full flex-1 flex flex-col justify-between">
           
           {/* Header Row */}
@@ -466,7 +466,7 @@ const HomePage: React.FC = () => {
               </p>
               <Link 
                 to="/shop" 
-                className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#1a1612] hover:text-[#8a7f72] transition-colors"
+                className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.2em] uppercase text-[#1a1612] hover:text-[#5c564f] transition-colors"
               >
                 VIEW ALL WORKS →
               </Link>
@@ -484,7 +484,7 @@ const HomePage: React.FC = () => {
                 {activeFilter.sub !== 'all' && (
                   <button 
                     onClick={() => setActiveFilter({ type: 'all', sub: 'all' })}
-                    className="text-[10px] lowercase text-[#8a7f72] hover:text-[#1a1612] tracking-normal font-normal underline"
+                    className="text-[10px] lowercase text-[#5c564f] hover:text-[#1a1612] tracking-normal font-normal underline"
                   >
                     reset
                   </button>
@@ -497,7 +497,7 @@ const HomePage: React.FC = () => {
                   <span>Bedroom</span>
                   <span className="text-[10px]">✕</span>
                 </div>
-                <div className="flex flex-col items-stretch pl-3 space-y-2 text-[#8a7f72] mt-2.5">
+                <div className="flex flex-col items-stretch pl-3 space-y-2 text-[#5c564f] mt-2.5">
                   {[
                     { id: 'bed', label: 'Bed' },
                     { id: 'side-table', label: 'Side Table' },
@@ -525,7 +525,7 @@ const HomePage: React.FC = () => {
                   <span>Living</span>
                   <span className="text-[10px]">✕</span>
                 </div>
-                <div className="flex flex-col items-stretch pl-3 space-y-2 text-[#8a7f72] mt-2.5">
+                <div className="flex flex-col items-stretch pl-3 space-y-2 text-[#5c564f] mt-2.5">
                   {[
                     { id: 'ottoman-bench', label: 'Ottoman & Bench' },
                     { id: 'tv-unit', label: 'TV Unit' },
@@ -560,7 +560,7 @@ const HomePage: React.FC = () => {
                   <span>Dining</span>
                   <span className="text-[10px]">✕</span>
                 </div>
-                <div className="flex flex-col items-stretch pl-3 space-y-2 text-[#8a7f72] mt-2.5">
+                <div className="flex flex-col items-stretch pl-3 space-y-2 text-[#5c564f] mt-2.5">
                   {[
                     { id: 'chairs', label: 'Chairs' },
                     { id: 'bar-cabinates', label: 'Bar Cabinets' },
@@ -590,7 +590,7 @@ const HomePage: React.FC = () => {
                   <span>One of One</span>
                   <span className="text-[10px]">✕</span>
                 </div>
-                <div className="flex flex-col items-stretch pl-3 space-y-2 text-[#8a7f72] mt-2.5">
+                <div className="flex flex-col items-stretch pl-3 space-y-2 text-[#5c564f] mt-2.5">
                   {[
                     { id: 'one-of-one', label: 'Explore piece' },
                   ].map(sub => {
@@ -684,12 +684,12 @@ const HomePage: React.FC = () => {
                     </div>
                     <div className="flex flex-wrap items-center justify-between pt-2 border-b border-[#ded7ca] pb-3">
                       <div>
-                        <h3 className="text-xl font-bold tracking-wider uppercase text-[#1a1612] group-hover:text-[#8a7f72] transition-colors">{project.title}</h3>
-                        <div className="flex gap-6 sm:gap-8 text-[11px] uppercase tracking-widest text-[#8a7f72] mt-1 flex-wrap">
+                        <h3 className="text-xl font-bold tracking-wider uppercase text-[#1a1612] group-hover:text-[#5c564f] transition-colors">{project.title}</h3>
+                        <div className="flex gap-6 sm:gap-8 text-[11px] uppercase tracking-widest text-[#5c564f] mt-1 flex-wrap">
                           <span>Category: {project.category}</span>
                         </div>
                       </div>
-                      <span className="text-[11px] font-bold tracking-widest uppercase text-[#1a1612] group-hover:text-[#8a7f72] transition-colors mt-2 sm:mt-0">
+                      <span className="text-[11px] font-bold tracking-widest uppercase text-[#1a1612] group-hover:text-[#5c564f] transition-colors mt-2 sm:mt-0">
                         VIEW DETAIL →
                       </span>
                     </div>
@@ -728,7 +728,7 @@ const HomePage: React.FC = () => {
                   e.stopPropagation();
                   setActiveFilter({ type: 'all', sub: 'all' });
                 }}
-                className="text-[#8a7f72] hover:text-[#1a1612] p-1 -mr-1 rounded-full hover:bg-[#ded7ca] active:scale-95 transition-all"
+                className="text-[#5c564f] hover:text-[#1a1612] p-1 -mr-1 rounded-full hover:bg-[#ded7ca] active:scale-95 transition-all"
                 title="Reset filter"
                 aria-label="Reset filter"
               >
@@ -766,7 +766,7 @@ const HomePage: React.FC = () => {
 
           {/* Drawer Sheet */}
           <div 
-            className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] bg-[#faf9f6] rounded-t-[28px] border-t border-[#ded7ca] shadow-[0_-12px_40px_rgba(0,0,0,0.25)] flex flex-col animate-in slide-in-from-bottom duration-300"
+            className="fixed inset-x-0 bottom-0 z-50 max-h-[85vh] bg-[#eae5da] rounded-t-[28px] border-t border-[#ded7ca] shadow-[0_-12px_40px_rgba(0,0,0,0.25)] flex flex-col animate-in slide-in-from-bottom duration-300"
             role="dialog"
             aria-modal="true"
             aria-label="Filter portfolio works"
@@ -780,7 +780,7 @@ const HomePage: React.FC = () => {
                 <h3 className="text-lg font-serif text-[#1a1612] font-normal tracking-tight">
                   Filter Collection
                 </h3>
-                <p className="text-[11px] uppercase tracking-wider text-[#8a7f72] mt-0.5">
+                <p className="text-[11px] uppercase tracking-wider text-[#5c564f] mt-0.5">
                   {activeFilter.sub === 'all' ? 'Showing all pieces' : `Filtered: ${activeSubLabel}`}
                 </p>
               </div>
@@ -789,7 +789,7 @@ const HomePage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveFilter({ type: 'all', sub: 'all' })}
-                    className="text-[11px] uppercase tracking-wider text-[#8a7f72] hover:text-[#1a1612] underline underline-offset-2 px-2 py-1 font-medium"
+                    className="text-[11px] uppercase tracking-wider text-[#5c564f] hover:text-[#1a1612] underline underline-offset-2 px-2 py-1 font-medium"
                   >
                     Reset All
                   </button>
@@ -829,7 +829,7 @@ const HomePage: React.FC = () => {
               {/* Grouped Categories */}
               {filterCategories.map((cat) => (
                 <div key={cat.type} className="space-y-2.5">
-                  <h4 className="text-[11px] uppercase tracking-[0.2em] text-[#8a7f72] font-bold">
+                  <h4 className="text-[11px] uppercase tracking-[0.2em] text-[#5c564f] font-bold">
                     {cat.label}
                   </h4>
                   <div className="flex flex-wrap gap-2">
@@ -883,7 +883,7 @@ const HomePage: React.FC = () => {
           
           {/* Left Column: Inspiration narrative */}
           <div className="lg:col-span-6 space-y-6 sm:space-y-8">
-            <p className="text-[11px] tracking-[0.3em] uppercase text-[#8a7f72] font-bold">
+            <p className="text-[11px] tracking-[0.3em] uppercase text-[#5c564f] font-bold">
               Inspiration
             </p>
             <h2 className="text-3xl md:text-5xl lg:text-[54px] font-serif font-light text-[#1a1612] leading-tight text-balance">
@@ -984,13 +984,13 @@ const HomePage: React.FC = () => {
       {/* 2.5 FEATURED PRODUCTS CAROUSEL */}
       <section className="bg-[#eae5da] py-20 sm:py-28 lg:py-32 overflow-hidden border-b border-[#ded7ca] relative">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12 text-center mb-12">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-[#8a7f72] font-bold mb-4">
+          <p className="text-[11px] tracking-[0.3em] uppercase text-[#5c564f] font-bold mb-4">
             Shop Collection
           </p>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-[#1a1612]">
             Featured Objects
           </h2>
-          <p className="text-[11px] text-[#8a7f72] font-medium tracking-[0.2em] uppercase mt-3">
+          <p className="text-[11px] text-[#5c564f] font-medium tracking-[0.2em] uppercase mt-3">
             Handcrafted Works &bull; Beds, Center Tables, Lounge Chairs, Sofas & Swings
           </p>
         </div>
@@ -1096,7 +1096,7 @@ const HomePage: React.FC = () => {
                 <div 
                   className={`absolute bottom-6 left-1/2 -translate-x-1/2 text-center whitespace-nowrap transition-all duration-500 delay-200 bg-white/95 backdrop-blur-md px-6 py-3 shadow-lg border border-[#dfdbd2] rounded-sm ${isCenter ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}
                 >
-                  <span className="block text-[9px] tracking-[0.25em] font-semibold text-[#8a7f72] uppercase mb-1">
+                  <span className="block text-[9px] tracking-[0.25em] font-semibold text-[#5c564f] uppercase mb-1">
                     {product.category}
                   </span>
                   <Link to={`/product/${product.slug}`} className="text-[12.5px] tracking-[0.18em] font-bold text-[#1a1612] hover:text-[#c5a880] transition-colors block">
@@ -1110,7 +1110,7 @@ const HomePage: React.FC = () => {
 
         {/* Counter indicator */}
         <div className="flex items-center justify-center gap-3 mt-8">
-          <span className="text-xs font-mono tracking-widest text-[#8a7f72]">
+          <span className="text-xs font-mono tracking-widest text-[#5c564f]">
             {String(featuredProductIndex + 1).padStart(2, '0')} / {String(featuredProducts.length).padStart(2, '0')}
           </span>
         </div>
@@ -1122,7 +1122,7 @@ const HomePage: React.FC = () => {
           {/* Header Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 mb-16 lg:mb-20 items-end">
             <div>
-              <p className="text-[11px] tracking-[0.3em] uppercase text-[#8a7f72] font-bold mb-4">
+              <p className="text-[11px] tracking-[0.3em] uppercase text-[#5c564f] font-bold mb-4">
                 Our Process
               </p>
               <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif font-light text-[#1a1612] leading-tight">
@@ -1151,7 +1151,7 @@ const HomePage: React.FC = () => {
                 />
               </div>
               <div className="flex gap-4">
-                <span className="text-[12px] font-medium text-[#8a7f72] mt-0.5 tracking-wider">01.</span>
+                <span className="text-[12px] font-medium text-[#5c564f] mt-0.5 tracking-wider">01.</span>
                 <div>
                   <h3 className="text-[13px] font-bold text-[#1a1612] tracking-[0.2em] uppercase mb-2">Material</h3>
                   <p className="text-[13.5px] text-[#4a4238] font-medium leading-[1.6]">
@@ -1173,7 +1173,7 @@ const HomePage: React.FC = () => {
                 />
               </div>
               <div className="flex gap-4">
-                <span className="text-[12px] font-medium text-[#8a7f72] mt-0.5 tracking-wider">02.</span>
+                <span className="text-[12px] font-medium text-[#5c564f] mt-0.5 tracking-wider">02.</span>
                 <div>
                   <h3 className="text-[13px] font-bold text-[#1a1612] tracking-[0.2em] uppercase mb-2">Craft</h3>
                   <p className="text-[13.5px] text-[#4a4238] font-medium leading-[1.6]">
@@ -1195,7 +1195,7 @@ const HomePage: React.FC = () => {
                 />
               </div>
               <div className="flex gap-4">
-                <span className="text-[12px] font-medium text-[#8a7f72] mt-0.5 tracking-wider">03.</span>
+                <span className="text-[12px] font-medium text-[#5c564f] mt-0.5 tracking-wider">03.</span>
                 <div>
                   <h3 className="text-[13px] font-bold text-[#1a1612] tracking-[0.2em] uppercase mb-2">Object</h3>
                   <p className="text-[13.5px] text-[#4a4238] font-medium leading-[1.6]">
@@ -1209,11 +1209,11 @@ const HomePage: React.FC = () => {
         </div>
       </section>
       {/* 4. FOLLOW OUR JOURNEY - ON INSTAGRAM */}
-      <section className="bg-[#f2efe9] py-14 sm:py-16 lg:py-20 lg:min-h-[100dvh] lg:flex lg:flex-col lg:justify-center border-b border-[#ded7ca]">
+      <section className="bg-[#eae5da] py-14 sm:py-16 lg:py-20 lg:min-h-[100dvh] lg:flex lg:flex-col lg:justify-center border-b border-[#ded7ca]">
         <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
           
           <div className="text-center mb-8 sm:mb-10 lg:mb-12">
-            <p className="text-[11px] tracking-[0.3em] uppercase text-[#8a7f72] font-bold mb-1.5 sm:mb-2">
+            <p className="text-[11px] tracking-[0.3em] uppercase text-[#5c564f] font-bold mb-1.5 sm:mb-2">
               Social Journal
             </p>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-light text-[#1a1612] leading-tight text-balance">
@@ -1355,14 +1355,14 @@ const HomePage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setIsCaptionExpanded((prev) => !prev)}
-                      className="text-[12px] text-[#8e8e8e] hover:text-[#262626] mt-0.5 font-medium cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
+                      className="text-[12px] text-[#5c564f] hover:text-[#262626] mt-0.5 font-medium cursor-pointer rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
                     >
                       {isCaptionExpanded ? 'less' : 'more'}
                     </button>
                   )}
                 </div>
                 
-                <div className="text-[10px] text-[#8e8e8e] uppercase tracking-wide mb-0.5">
+                <div className="text-[10px] text-[#5c564f] uppercase tracking-wide mb-0.5">
                   {activeIgPost.time}
                 </div>
               </div>
@@ -1370,7 +1370,7 @@ const HomePage: React.FC = () => {
               {/* Add Comment */}
               <div className="px-3.5 py-2.5 border-t border-[#efefef] items-center gap-3 hidden sm:flex">
                 <svg aria-label="Emoji" className="text-[#262626] shrink-0" fill="currentColor" height="20" viewBox="0 0 24 24" width="20"><path d="M15.83 10.997a1.167 1.167 0 1 0 1.167 1.167 1.167 1.167 0 0 0-1.167-1.167Zm-6.5 1.167a1.167 1.167 0 1 0-1.166 1.167 1.167 1.167 0 0 0 1.166-1.167Zm5.163 3.24a3.406 3.406 0 0 1-4.982.007 1 1 0 1 0-1.557 1.256 5.397 5.397 0 0 0 8.09 0 1 1 0 0 0-1.55-1.263ZM12 .503a11.5 11.5 0 1 0 11.5 11.5A11.513 11.513 0 0 0 12 .503Zm0 21a9.5 9.5 0 1 1 9.5-9.5 9.51 9.51 0 0 1-9.5 9.5Z"></path></svg>
-                <input type="text" placeholder="Add a comment..." className="min-w-0 flex-1 bg-transparent border-none text-[13px] placeholder-[#8e8e8e] rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]" />
+                <input type="text" placeholder="Add a comment..." className="min-w-0 flex-1 bg-transparent border-none text-[13px] placeholder-[#5c564f] rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]" />
                 <button type="button" className="text-[#0095f6] font-semibold text-[13px] opacity-50 cursor-default">Post</button>
               </div>
             </div>
@@ -1390,15 +1390,15 @@ const HomePage: React.FC = () => {
       </section>
 
       {/* 6. NEED DESIGN ADVICE ? */}
-      <section className="w-full py-24 sm:py-32 bg-white">
+      <section className="w-full py-24 sm:py-32 bg-[#eae5da]">
         <div className="flex flex-col items-center justify-center text-center px-4">
-          <p className="text-[11px] tracking-[0.3em] uppercase text-[#a67c52] font-semibold mb-3">
+          <p className="text-[11px] tracking-[0.3em] uppercase text-[#75502f] font-semibold mb-3">
             Bespoke Consultation
           </p>
           <h2 className="text-3xl md:text-5xl font-serif text-[#1a1612] mb-4 tracking-wide">
             Need Design Advice?
           </h2>
-          <p className="text-[#666] font-medium mb-8 max-w-lg leading-relaxed text-[15px]">
+          <p className="text-[#4a4238] font-medium mb-8 max-w-lg leading-relaxed text-[15px]">
             Speak to our design architects about custom dimensions, finishes, and bespoke commissions for your space.
           </p>
           <a

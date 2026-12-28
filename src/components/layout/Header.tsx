@@ -125,13 +125,13 @@ const Header: React.FC = () => {
   const [isShopOpen, setIsShopOpen] = useState(false);
   const [hoveredCategory, setHoveredCategory] = useState<string>('bedroom');
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [mobileExpandedCat, setMobileExpandedCat] = useState<string | null>(null);
 
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const megaMenuRef = useRef<HTMLDivElement>(null);
-  const mobileSearchInputRef = useRef<HTMLInputElement>(null);
-  const mobileSearchTriggerRef = useRef<HTMLButtonElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const searchTriggerRef = useRef<HTMLButtonElement>(null);
   const navigate = useNavigate();
 
   // Force-close mega menu and mobile overlays on every route or query change
@@ -139,7 +139,7 @@ const Header: React.FC = () => {
     if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
     setIsShopOpen(false);
     setIsMobileMenuOpen(false);
-    setIsMobileSearchOpen(false);
+    setIsSearchOpen(false);
     if (megaMenuRef.current) {
       gsap.killTweensOf(megaMenuRef.current);
       gsap.set(megaMenuRef.current, { autoAlpha: 0, display: 'none', pointerEvents: 'none' });
@@ -147,22 +147,22 @@ const Header: React.FC = () => {
   }, [location.pathname, location.search]);
 
   React.useEffect(() => {
-    if (isMobileSearchOpen) {
-      mobileSearchInputRef.current?.focus();
+    if (isSearchOpen) {
+      searchInputRef.current?.focus();
     }
-  }, [isMobileSearchOpen]);
+  }, [isSearchOpen]);
 
   React.useEffect(() => {
-    if (!isMobileSearchOpen) return;
+    if (!isSearchOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setIsMobileSearchOpen(false);
-        mobileSearchTriggerRef.current?.focus();
+        setIsSearchOpen(false);
+        searchTriggerRef.current?.focus();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isMobileSearchOpen]);
+  }, [isSearchOpen]);
 
   React.useEffect(() => {
     if (!megaMenuRef.current) return;
@@ -208,7 +208,7 @@ const Header: React.FC = () => {
     if (searchQuery.trim()) {
       navigate(`/shop?search=${encodeURIComponent(searchQuery.trim())}`);
       setIsMobileMenuOpen(false);
-      setIsMobileSearchOpen(false);
+      setIsSearchOpen(false);
     }
   };
 
@@ -235,37 +235,28 @@ const Header: React.FC = () => {
       <header className="bg-white w-full relative z-50 shadow-[0_1px_0_0_rgba(0,0,0,0.06)]">
         <div className="max-w-[1400px] mx-auto px-3 sm:px-6 lg:px-8 xl:px-12 py-3.5 sm:py-5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 lg:flex lg:items-center lg:justify-between">
           
-          {/* Mobile & Tablet Left: Search Bar (< 1024px) */}
-          <div className="lg:hidden justify-self-start flex items-center min-w-0">
+          {/* Search stays on the left on mobile and beside the catalog on desktop. */}
+          <div className="justify-self-start flex items-center lg:order-last lg:gap-3 lg:mt-1 shrink-0">
             <button
-              ref={mobileSearchTriggerRef}
+              ref={searchTriggerRef}
               type="button"
-              onClick={() => setIsMobileSearchOpen(true)}
+              onClick={() => setIsSearchOpen(true)}
               aria-label="Search products"
-              aria-expanded={isMobileSearchOpen}
-              aria-controls="mobile-header-search"
-              className="sm:hidden inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full bg-[#faf9f5] border border-[#e3ddd2] text-[#4a4238] hover:border-[#1a1612] hover:text-[#1a1612] transition-colors cursor-pointer touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
+              aria-expanded={isSearchOpen}
+              aria-controls="header-search"
+              className="w-10 h-10 inline-flex items-center justify-center text-[#1a1612] rounded-full hover:bg-black/5 transition-colors touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
             >
-              <Search className="w-3.5 h-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
-              <span className="text-[11px] font-medium tracking-wide max-[359px]:hidden">Search</span>
+              <Search className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
             </button>
-
-            <form
-              onSubmit={handleSearch}
-              role="search"
-              aria-label="Search products"
-              className="hidden sm:flex items-center gap-2 w-40 md:w-52 px-3 py-1.5 rounded-full bg-[#faf9f5] border border-[#dfdbd2] focus-within:border-[#1a1612] transition-colors"
+            <button
+              type="button"
+              onClick={openCatalog}
+              className="group hidden lg:flex items-center gap-2 px-4 xl:px-5 py-2 bg-transparent border border-[#d3cec3] text-[#4a4238] hover:bg-[#1a1612] hover:text-[#eae5da] hover:border-[#1a1612] transition-all duration-300 rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.02)] whitespace-nowrap cursor-pointer active:scale-95"
+              aria-label="Download Catalogue"
             >
-              <Search className="w-3.5 h-3.5 text-[#6b6359] shrink-0" strokeWidth={2} aria-hidden="true" />
-              <input
-                type="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search..."
-                aria-label="Search products"
-                className="min-w-0 flex-1 bg-transparent text-xs text-[#1a1612] placeholder-[#6b6359] focus:outline-none"
-              />
-            </form>
+              <span className="text-[10px] tracking-[0.15em] font-bold uppercase mt-px">Catalog</span>
+              <Download className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={2.5} />
+            </button>
           </div>
 
           {/* Brand Logo: Centered on Mobile/Tablet (< 1024px), Left on Desktop (>= 1024px) */}
@@ -340,7 +331,7 @@ const Header: React.FC = () => {
                           <Link 
                             to={cat.href} 
                             onClick={() => setIsShopOpen(false)}
-                            className="text-[#1a1612] font-semibold uppercase tracking-[0.15em] text-[11px] mb-4 pb-2 border-b border-[#e8e4db] hover:text-[#8a7f72] transition-colors"
+                            className="text-[#1a1612] font-semibold uppercase tracking-[0.15em] text-[11px] mb-4 pb-2 border-b border-[#e8e4db] hover:text-[#5c564f] transition-colors"
                           >
                             {cat.name}
                           </Link>
@@ -408,19 +399,6 @@ const Header: React.FC = () => {
             </HoverUnderlineLink>
           </nav>
 
-          {/* Right: Download Catalog (Desktop >= 1024px) */}
-          <div className="hidden lg:flex items-center gap-5 mt-1 shrink-0">
-            <button 
-              type="button"
-              onClick={openCatalog}
-              className="group flex items-center gap-2 px-4 xl:px-5 py-2 bg-transparent border border-[#d3cec3] text-[#4a4238] hover:bg-[#1a1612] hover:text-[#eae5da] hover:border-[#1a1612] transition-all duration-300 rounded-full shadow-[0_2px_10px_rgba(0,0,0,0.02)] whitespace-nowrap cursor-pointer active:scale-95"
-              aria-label="Download Catalogue"
-            >
-              <span className="text-[10px] tracking-[0.15em] font-bold uppercase mt-px">Catalog</span>
-              <Download className="w-3.5 h-3.5 transition-transform duration-300 group-hover:-translate-y-0.5" strokeWidth={2.5} />
-            </button>
-          </div>
-
           {/* Tablet & Mobile Right Actions (< 1024px) */}
           <div className="lg:hidden justify-self-end flex items-center gap-2 sm:gap-4">
             <button 
@@ -443,21 +421,21 @@ const Header: React.FC = () => {
           </div>
         </div>
 
-        {/* Expanded Mobile Inline Search Bar (< 640px) */}
-        {isMobileSearchOpen && (
+        {/* Expanded header search */}
+        {isSearchOpen && (
           <div
-            id="mobile-header-search"
-            className="sm:hidden absolute inset-0 z-20 bg-white px-3 flex items-center"
+            id="header-search"
+            className="absolute inset-0 z-20 bg-inherit px-3 flex items-center justify-center"
           >
             <form
               onSubmit={handleSearch}
               role="search"
               aria-label="Search products"
-              className="flex items-center gap-2 w-full h-10 px-3 rounded-full bg-[#faf9f5] border border-[#1a1612]"
+              className="flex items-center gap-2 w-full max-w-2xl h-10 px-3 rounded-full bg-[#faf9f5] border border-[#1a1612]"
             >
               <Search className="w-4 h-4 text-[#4a4238] shrink-0" strokeWidth={2} aria-hidden="true" />
               <input
-                ref={mobileSearchInputRef}
+                ref={searchInputRef}
                 type="search"
                 enterKeyHint="search"
                 value={searchQuery}
@@ -471,7 +449,7 @@ const Header: React.FC = () => {
                   type="button"
                   onClick={() => {
                     setSearchQuery('');
-                    mobileSearchInputRef.current?.focus();
+                    searchInputRef.current?.focus();
                   }}
                   aria-label="Clear search"
                   className="p-1 text-[#6b6359] hover:text-[#1a1612] cursor-pointer"
@@ -482,8 +460,8 @@ const Header: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  setIsMobileSearchOpen(false);
-                  mobileSearchTriggerRef.current?.focus();
+                  setIsSearchOpen(false);
+                  searchTriggerRef.current?.focus();
                 }}
                 aria-label="Close search"
                 className="p-1.5 -mr-1 text-[#1a1612] hover:bg-black/5 rounded-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a1612]"
@@ -505,7 +483,7 @@ const Header: React.FC = () => {
           />
           
           {/* Drawer Panel */}
-          <div className="absolute top-0 left-0 bottom-0 w-[85vw] sm:w-[380px] max-w-[420px] bg-[#FAF9F6] overflow-y-auto shadow-2xl flex flex-col mobile-menu-enter border-t-4 border-t-[#18484B]">
+          <div className="absolute top-0 left-0 bottom-0 w-[85vw] sm:w-[380px] max-w-[420px] bg-[#eae5da] overflow-y-auto shadow-2xl flex flex-col mobile-menu-enter border-t-4 border-t-[#18484B]">
             
             {/* Drawer Header */}
             <div className="flex items-center justify-between px-6 py-5 border-b border-[#ded7ca]">

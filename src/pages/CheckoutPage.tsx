@@ -46,7 +46,7 @@ const CheckoutPage: React.FC = () => {
         <h2 className="font-serif text-3xl text-stone-900 font-medium">
           Thank You, {form.firstName}
         </h2>
-        <p className="text-stone-500 text-sm mt-3 leading-relaxed">
+        <p className="text-stone-600 text-sm mt-3 leading-relaxed">
           Your bespoke order reference is <strong className="text-stone-900 font-mono">{orderNumber}</strong>. Our senior design architect will contact you within 24 hours to review timber stains, confirm fabric swatches, and finalize delivery timelines.
         </p>
 
@@ -268,7 +268,7 @@ const CheckoutPage: React.FC = () => {
                   <div key={item.key} className="py-3 flex items-center justify-between gap-3 text-xs">
                     <div>
                       <h4 className="font-serif font-medium text-stone-900">{item.name}</h4>
-                      <p className="text-stone-400 text-[11px]">Qty: {item.quantity}</p>
+                      <p className="text-stone-600 text-[11px]">Qty: {item.quantity}</p>
                     </div>
 
                   </div>
@@ -290,7 +290,7 @@ const CheckoutPage: React.FC = () => {
                 Place Bespoke Order Request
               </button>
 
-              <div className="flex items-center justify-center gap-2 text-[11px] text-stone-500 pt-2">
+              <div className="flex items-center justify-center gap-2 text-[11px] text-stone-600 pt-2">
                 <ShieldCheck className="w-4 h-4 text-gold-600" />
                 <span>Zero Obligation • 10-Year Structural Guarantee</span>
               </div>

@@ -114,7 +114,7 @@ const CategoryPage: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#f7f5f2] min-h-screen text-[#222222]">
+    <div className="bg-[#eae5da] min-h-screen text-[#222222]">
       {/* 1. Category Header Banner (Dark & Elegant) */}
       <section 
         className="bg-[#1a1612] text-[#eae5da] px-6 sm:px-12 relative overflow-hidden bg-cover bg-center min-h-[50vh] md:min-h-[60vh] flex flex-col justify-end pb-12 sm:pb-16 pt-32"
@@ -211,7 +211,7 @@ const CategoryPage: React.FC = () => {
         ) : sortedProducts.length === 0 ? (
           <div className="py-20 text-center bg-white/40 border border-[#d8d1c3] p-12">
             <h3 className="text-xl font-serif text-[#111] mb-2">No products found in this category</h3>
-            <p className="text-xs text-[#666] mb-6">Explore our complete catalog of handcrafted bespoke furniture.</p>
+            <p className="text-xs text-[#4a4238] mb-6">Explore our complete catalog of handcrafted bespoke furniture.</p>
             <Link
               to="/shop"
               className="inline-block px-6 py-3 bg-black text-white text-xs uppercase tracking-widest font-semibold hover:bg-[#8C7A6B] transition-colors"
@@ -220,7 +220,7 @@ const CategoryPage: React.FC = () => {
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-16 sm:mb-20 bg-[#f7f5f2]">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-16 sm:mb-20 bg-[#eae5da]">
             {sortedProducts.map((p) => (
                 <ProductCard key={p.id} product={p} />
             ))}

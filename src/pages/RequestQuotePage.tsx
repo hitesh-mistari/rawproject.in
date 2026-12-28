@@ -31,7 +31,7 @@ const RequestQuotePage: React.FC = () => {
             <h1 className="font-serif text-3xl sm:text-4xl text-stone-900 font-medium">
               Request an Architectural Quote
             </h1>
-            <p className="text-stone-500 text-xs sm:text-sm font-light leading-relaxed max-w-lg mx-auto">
+            <p className="text-stone-600 text-xs sm:text-sm font-light leading-relaxed max-w-lg mx-auto">
               Share your spatial requirements, floorplans, or reference designs. Our design studio will furnish a detailed 3D proposal and itemized estimate within 48 hours.
             </p>
           </div>
